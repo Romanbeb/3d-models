@@ -14,8 +14,14 @@
   <div class="menu">
     <span class="logo">🖨 3D МОДЕЛИ</span>
     <nav>
-      <a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#reviews">Отзывы</a>
-      <a href="#faq">Вопросы</a><a href="#suggest">Идея модели</a><a href="#contacts">Контакты</a>
+      <a href="index.html">Главная</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="jobs.html">Работа</a>
+      <a href="chat.html">Чат</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#faq">Вопросы</a>
+      <a href="index.html#suggest">Идея модели</a>
+      <a href="index.html#contacts">Контакты</a>
     </nav>
     <a class="cart-link" onclick="openCart()">🛒 Корзина<span class="cart-count" id="cart-count" style="display:none;">0</span></a>
     <span class="auth-box">
@@ -29,32 +35,30 @@
   </div>
 </header>
 
-<div class="ticker"><span>🔥 ПЕЧАТАЕМ САМИ · 🎒 ЗАБРАТЬ МОЖНО У ШКОЛЫ №65 · 🚚 КУРЬЕР 59 ₽ · 🎨 БЕЛЫЙ, СИНИЙ, ГОЛУБОЙ, РАДУЖНЫЙ, ЧЁРНЫЙ, ОРАНЖЕВЫЙ И ПРОЗРАЧНЫЙ ПЛАСТИК · ⚠️ СИНИЙ И ГОЛУБОЙ — ПОСЛЕДНИЕ ОСТАТКИ · 🛒 КОРЗИНА И ПРОМОКОДЫ · 👤 РЕГИСТРАЦИЯ С ПАРОЛЕМ · ⚡ ГОТОВО ДО СЛЕДУЮЩЕГО РАБОЧЕГО ДНЯ · 🔥 ПЕЧАТАЕМ САМИ · 🎒 ЗАБРАТЬ МОЖНО У ШКОЛЫ №65 · 🚚 КУРЬЕР 59 ₽ · 🎨 БЕЛЫЙ, СИНИЙ, ГОЛУБОЙ, РАДУЖНЫЙ, ЧЁРНЫЙ, ОРАНЖЕВЫЙ И ПРОЗРАЧНЫЙ ПЛАСТИК · ⚠️ СИНИЙ И ГОЛУБОЙ — ПОСЛЕДНИЕ ОСТАТКИ · 🛒 КОРЗИНА И ПРОМОКОДЫ · 👤 РЕГИСТРАЦИЯ С ПАРОЛЕМ · ⚡ ГОТОВО ДО СЛЕДУЮЩЕГО РАБОЧЕГО ДНЯ · </span></div>
+<div class="ticker"><span>🔥 ПЕЧАТАЕМ САМИ · 🎒 ЗАБРАТЬ МОЖНО У ШКОЛЫ №65 · 🚚 КУРЬЕР 59 ₽ · 🎨 БЕЛЫЙ, СИНИЙ, ГОЛУБОЙ, РАДУЖНЫЙ, ЧЁРНЫЙ, ОРАНЖЕВЫЙ И ПРОЗРАЧНЫЙ ПЛАСТИК · ⚠️ СИНИЙ И ГОЛУБОЙ — ПОСЛЕДНИЕ ОСТАТКИ · 🛒 КОРЗИНА И ПРОМОКОДЫ · 👤 РЕГИСТРАЦИЯ С ПАРОЛЕМ · ⚡ ГОТОВО ДО СЛЕДУЮЩЕГО РАБОЧЕГО ДНЯ · </span></div>
 
 <div class="hero" id="home">
   <div class="hero-fx"><span>🖨</span><span>🎨</span><span>🚀</span><span>✨</span></div>
   <div class="school-tag">🏫 Работаем при школе №65</div>
   <h1>3D-модели, которых больше нигде нет</h1>
-  <p>Фигурки, аксессуары и модели на заказ — печатаем сами на своём 3D-принтере.
-     Регистрируйся с паролем, набирай корзину, оставляй отзывы под своим ником.
-     Забираешь у школы №65 или заказываешь курьера.</p>
+  <p>Фигурки, аксессуары и модели на заказ — печатаем сами на своём 3D-принтере. Регистрируйся с паролем, набирай корзину, оставляй отзывы под своим ником. Забираешь у школы №65 или заказываешь курьера.</p>
   <a class="btn btn-pulse" href="#catalog">Перейти в каталог</a>
 </div>
 
-<div class="max-block">
+<div class="max-block animate-on-scroll">
   <h3>💬 Вступай в нашу группу в MAX!</h3>
   <p>Там мы сообщаем обо всём: новые модели, скидки, промокоды, статусы заказов.</p>
   <a class="btn-max" href="https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk">Вступить в группу 👋</a>
 </div>
 
-<div class="stats">
+<div class="stats animate-on-scroll">
   <div class="stat"><b>100+</b><span>моделей напечатано</span></div>
   <div class="stat" id="sold-stat"><b>—</b><span>продано моделей</span></div>
   <div class="stat"><b>7</b><span>видов пластика</span></div>
   <div class="stat"><b>100%</b><span>проверка перед передачей</span></div>
 </div>
 
-<section id="catalog">
+<section id="catalog" class="animate-on-scroll">
   <h2>Каталог моделей</h2>
   <p class="section-sub">Цена указана за белый пластик при обычной скорости печати. Точная сумма рассчитывается при оформлении заказа.</p>
   <div class="search-wrap"><input type="text" id="catalog-search" placeholder="Поиск модели (например: снеговик)" oninput="renderCatalog()"></div>
@@ -97,11 +101,11 @@
   <form id="order-form">
     <span class="group-title">Цвет пластика:</span>
     <div id="color-block"></div>
-    <p class="speed-note">Синий и голубой пластик красивее, но дороже белого. Это последние остатки: в одном заказе можно взять только <b>одну</b> модель в каждом из этих цветов, и не у каждой модели они есть.</p>
+    <p class="speed-note">Синий и голубой пластик красивее, но дороже белого. Это последние остатки: в одном заказе можно взять только <b>одну</b> модель в каждом из этих цветов.</p>
     <span class="group-title">Скорость печати:</span>
     <div id="speed-block"></div>
-    <div class="fast-warn" id="fast-warn">⚠️ <b>ВАЖНО!</b> Эта модель маленькая — на быстрой скорости может получиться брак или очень плохое качество. Рекомендуем обычную или медленную.</div>
-    <p class="speed-note">Обычная — 100% скорости принтера. Медленная — 50%: вдвое дольше, детализация чётче (+40%). Быстрая — 200%: вдвое быстрее, детали проще (−20%). Любая скорость — готово <b>до следующего рабочего дня</b>.</p>
+    <div class="fast-warn" id="fast-warn">⚠️ <b>ВАЖНО!</b> Эта модель маленькая — на быстрой скорости может получиться брак. Рекомендуем обычную или медленную.</div>
+    <p class="speed-note">Обычная — 100%. Медленная — 50% (+40%). Быстрая — 200% (−20%). Готово <b>до следующего рабочего дня</b>.</p>
     <div class="total-box" id="total-box"></div>
     <div class="order-actions">
       <button type="submit" class="btn">🛒 Добавить в корзину</button>
@@ -141,61 +145,12 @@
     <label class="f-label">Комментарий (необязательно)</label><textarea id="f-comment" rows="3" placeholder="Например: размер, пожелания"></textarea>
     <div class="total-box" id="cart-total-box"></div>
     <div class="policy-warn">⚠️ Если вы <b>3 раза</b> оформили заказ, его сделали, но вы не оплатили или отказались без причины — мы можем повысить вам цены, не учитывать промокоды или игнорировать ваши заказы.</div>
-    <button type="button" class="pay-btn" id="cart-pay-btn" onclick="payCart()">Оплатить</button>
+    <button type="button" class="pay-btn" id="cart-pay-btn" onclick="payCart()">Перейти к оплате</button>
     <p class="speed-note" style="margin-top:10px;">Оплата — переводом по QR-коду или ссылке из чека (переведи ровно сумму заказа) или наличными при встрече. Вопросы? Звони: <a href="tel:+79615965566" style="color:var(--accent-dark);font-weight:bold;">+7 961 596 55 66</a></p>
   </div>
 </section>
 
-<section id="receipt-page" class="page-box">
-  <span class="back-link" onclick="closeReceipt()">← Назад в корзину</span>
-  <h2>🧾 Чек заказа</h2>
-  <p class="section-sub">Сохрани этот экран (скриншот) — он подтверждает заказ</p>
-  <div style="background:var(--card-bg);border:2px solid var(--border);border-radius:14px;padding:20px;max-width:600px;margin:0 auto;">
-    <div style="border-bottom:2px dashed var(--border);padding-bottom:12px;margin-bottom:16px;">
-      <div style="font-weight:bold;font-size:1.1rem;">3D МОДЕЛИ — школа №65</div>
-      <div style="color:var(--text-sec);font-size:.9rem;">Подтверждение заказа <span id="receipt-no"></span></div>
-    </div>
-    <div id="receipt-items" style="margin-bottom:16px;"></div>
-    <div style="display:flex;justify-content:space-between;"><span>Сумма за модели:</span><b id="receipt-total"></b></div>
-    <div id="receipt-promo" style="display:flex;justify-content:space-between;color:#66bb6a;"></div>
-    <div id="receipt-courier" style="display:flex;justify-content:space-between;"></div>
-    <div style="display:flex;justify-content:space-between;color:var(--text-sec);"><span>Чаевые:</span><b id="receipt-tips"></b></div>
-    <div style="display:flex;justify-content:space-between;border-top:2px dashed var(--border);margin-top:8px;padding-top:10px;"><b>К оплате:</b><b id="receipt-final" style="font-size:1.3rem;color:var(--accent-dark);"></b></div>
-    <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;">
-    <div style="margin-bottom:12px;"><b>Способ получения:</b><br><span id="receipt-pickup" style="color:var(--text-sec);"></span></div>
-    <div style="margin-bottom:12px;"><b>Заказчик:</b><br><span id="receipt-customer" style="color:var(--text-sec);"></span></div>
-    <p style="font-size:.85rem;color:var(--text-sec);line-height:1.4;">Оплата — переводом ровно суммы заказа по QR-коду или ссылке ниже (или наличными при встрече). 📞 <a href="tel:+79615965566" style="color:var(--accent-dark);font-weight:bold;">+7 961 596 55 66</a></p>
-  </div>
-
-  <div class="pay-block" id="pay-block">
-    <span class="pay-check">✅</span>
-    <div class="pay-arrow">↓</div>
-    <p class="pay-warn">⚠️ ВАЖНО! Переведите ровно <span class="pay-amount" id="pay-amount">—</span></p>
-    <p style="color:var(--text-sec);font-size:.9rem;margin:6px 0;">Если сумма будет меньше — заказ не примем, больше — вернём разницу. Лучше нажми «скопировать сумму» 😉</p>
-    <button type="button" class="pay-copy" onclick="copyAmount()">📋 Скопировать сумму</button>
-    <div class="pay-qr" id="pay-qr"></div>
-    <p style="font-size:.9rem;color:var(--text-sec);margin-bottom:10px;">Наведи камеру банковского приложения на QR — или нажми кнопку:</p>
-    <a class="btn" id="pay-link" href="#" target="_blank" rel="noopener">💳 Перевести через Т-Банк</a>
-    <div class="pay-steps">
-      <b>Как оплатить:</b><br>
-      1. Отсканируй QR или открой ссылку.<br>
-      2. Введи сумму <b>ровно</b> как в красной строке.<br>
-      3. Переведи — и напиши нам в группу в MAX, что оплатил (можно со скрином).<br>
-      4. Мы подтвердим заказ и начнём печать. После получения не забудь оставить отзыв!
-    </div>
-  </div>
-</section>
-
-<section id="after-order" style="display:none;">
-  <h2>✅ Заказ принят! Что дальше?</h2>
-  <div class="next-step"><div class="n">1</div><p><b>Оплати заказ</b> — переведи ровно сумму из чека по QR-коду или ссылке на этой же странице (или наличными при встрече).</p></div>
-  <div class="next-step"><div class="n">2</div><p><b>Мы видим твой заказ</b> и связываемся с тобой по номеру телефона — подтверждаем модели, цвета и время встречи.</p></div>
-  <div class="next-step"><div class="n">3</div><p><b>Печатаем.</b> Заказ будет готов <b>до следующего рабочего дня</b>. Заказ в выходные — в первый рабочий день.</p></div>
-  <div class="next-step"><div class="n">4</div><p><b>Получение.</b> У школы №65 (бесплатно) или курьер за 59 ₽.</p></div>
-  <div class="next-step"><div class="n">5</div><p><b>Проверяешь и оставляешь отзыв</b> под своим ником в разделе «Отзывы» 🙂</p></div>
-</section>
-
-<section id="reviews">
+<section id="reviews" class="animate-on-scroll">
   <h2>Отзывы</h2>
   <p class="section-sub">Отзывы общие — их видят все посетители сайта. Публикуются под зарегистрированным ником.</p>
   <div class="sort-bar">
@@ -224,17 +179,24 @@
   </div>
 </section>
 
-<section id="faq" class="faq">
+<section id="faq" class="faq animate-on-scroll">
   <h2>Частые вопросы</h2>
   <details><summary>Сколько печатается модель?</summary><div class="answer">Ориентир: заказ готов <b>до следующего рабочего дня</b>. Заказ в выходные — в первый рабочий день. Обычная скорость — 100% принтера, медленная — 50% (вдвое дольше, качество лучше), быстрая — 200% (вдвое быстрее, детали проще).</div></details>
   <details><summary>Почему цены разные?</summary><div class="answer">Цена = вес × цена грамма пластика × 3. Белый пластик дешевле, чёрный (1,5 ₽/г), оранжевый (1,6 ₽/г), прозрачный (1,4 ₽/г), синий (1,7 ₽/г), голубой (1,2 ₽/г) и радужный — дороже. Синий и голубой — остатки: в одном заказе только одна модель в каждом из этих цветов. Медленная печать +40%, быстрая −20%, курьер +59 ₽ к заказу. Промокоды — до 25%, ищи в группе в MAX!</div></details>
   <details><summary>Как оплатить заказ?</summary><div class="answer">После оформления чека откроется QR-код и ссылка на наш счёт в Т-Банке. Переведи <b>ровно</b> сумму заказа (она указана красным в чеке) и напиши нам в группу в MAX. Можно и наличными при встрече.</div></details>
   <details><summary>Зачем нужна регистрация?</summary><div class="answer">Чтобы отзывы были честными: твой ник закрепляется за тобой при регистрации и <b>не меняется</b>, а вход защищён паролем — зная один ник, в чужой аккаунт не войти. Аккаунт хранится в этом браузере на этом устройстве.</div></details>
-  <details><summary>Можно заказать свой дизайн?</summary><div class="answer">Да! Пролистай до вкладки «Идея модели» — напиши идею в группе в MAX, обсудим.</div></details>
+  <details><summary>Можно заказать свой дизайн?</summary><div class="answer">Да! Напиши свою идею в нашу группу в MAX, обсудим размеры, цвет и цену.</div></details>
   <details><summary>Что если модель сломается?</summary><div class="answer">Если брак с нашей стороны — заменим или вернём деньги. Без споров.</div></details>
+  <details><summary>Как работает доставка курьером?</summary><div class="answer">Курьер доставляет заказы только в районах, расположенных рядом со школой №65. Стоимость доставки фиксированная — 59 ₽. Если у вас есть промокод <b>second</b>, он даст скидку 5% именно на стоимость доставки.</div></details>
+  <details><summary>Можно ли заказать несколько моделей сразу?</summary><div class="answer">Да, вы можете добавить в корзину сколько угодно моделей. Они будут напечатаны и переданы вам одной посылкой. Исключение — синий и голубой пластик: в одном заказе можно взять только по одной модели каждого из этих цветов (последние остатки).</div></details>
+  <details><summary>Что делать, если я не забрал заказ?</summary><div class="answer">Мы храним готовые заказы в школе №65 в течение 3 рабочих дней. Если вы не забрали заказ и не вышли на связь, мы можем отменить его.</div></details>
+  <details><summary>Есть ли скидки для постоянных клиентов?</summary><div class="answer">Да, мы регулярно публикуем промокоды в нашей группе в MAX. Кроме того, вы можете получить бонусы за оставленные отзывы и участие в жизни проекта (например, работа курьером или рекламщиком).</div></details>
+  <details><summary>Какие есть способы получения заказа?</summary><div class="answer">Вы можете забрать заказ лично у школы №65 (это бесплатно) или заказать доставку курьером за 59 ₽. Курьер привозит заказы только в ближайшие районы.</div></details>
+  <details><summary>Можно ли оплатить наличными?</summary><div class="answer">Да. При встрече у школы №65 можно передать наличные. Но лучше переводить по QR — так заказ быстрее попадает в очередь печати.</div></details>
+  <details><summary>Что делать, если оплатил, но заказ не пришёл?</summary><div class="answer">Напиши в группу в MAX с номером чека и скриншотом оплаты. Мы проверим и либо запустим печать заново, либо вернём деньги.</div></details>
 </section>
 
-<section id="suggest">
+<section id="suggest" class="animate-on-scroll">
   <h2>💡 Есть идея модели?</h2>
   <p class="section-sub">Заходи в нашу группу в MAX и опиши идею — обязательно добавим!</p>
   <div style="text-align:center;margin-top:24px;">
@@ -242,22 +204,22 @@
   </div>
 </section>
 
-<section id="about" class="about">
+<section id="about" class="about animate-on-scroll">
   <h2>О нас</h2>
   <p>Мы — небольшая команда из школы №65, которая влюблена в 3D-печать. Каждая модель — результат ручной работы: сами подбираем, сами печатаем и сами проверяем каждую перед передачей.</p>
-  <p>Печать ведём на качественном пластике — белом, синем, голубом, радужном, чёрном, оранжевом или прозрачном. Синий и голубой — последние остатки: успей, пока не закончились. Нужна фигурка, аксессуар или что-то своё? Напиши идею в группу в MAX.</p>
+  <p>Печать ведём на качественном пластике — белом, синем, голубом, радужном, чёрном, оранжевом или прозрачном. Синий и голубой — последние остатки: успей, пока не закончились.</p>
   <p>Работаем просто: регистрируйся с паролем, набирай корзину, забирай у школы №65 или вызывай курьера. Промокоды и новости — в нашей группе в MAX.</p>
   <div class="features">
     <div class="feature"><h3>🎨 Честная цена</h3><p>Цена считается по граммам: видишь, из чего складывается сумма.</p></div>
     <div class="feature"><h3>👤 Ник в отзывах</h3><p>Регистрируйся — и твой ник закрепится за тобой навсегда.</p></div>
     <div class="feature"><h3>🔐 Пароль</h3><p>Вход защищён паролем — зная один ник, чужой аккаунт не открыть.</p></div>
-    <div class="feature"><h3>🛒 Корзина</h3><p>Набирай несколько моделей сразу — всё в одном заказе. Корзина сохраняется даже после перезагрузки.</p></div>
+    <div class="feature"><h3>🛒 Корзина</h3><p>Набирай несколько моделей сразу — всё в одном заказе.</p></div>
     <div class="feature"><h3>🎟️ Промокоды</h3><p>Скидки до 25% — следи за промокодами в группе в MAX.</p></div>
     <div class="feature"><h3>🛡️ Гарантия</h3><p>Если модель с браком — заменим или вернём деньги.</p></div>
   </div>
 </section>
 
-<section id="contacts">
+<section id="contacts" class="animate-on-scroll">
   <h2>Контакты — свяжись с нами</h2>
   <p style="text-align:center;font-size:1.2rem;">
     Телефон: <a href="tel:+79615965566" style="color:var(--accent-dark);font-weight:bold;">+7 961 596 55 66</a><br><br>
@@ -277,19 +239,17 @@
       <button class="modal-tab active" id="tab-login" onclick="switchAuthTab('login')">Войти</button>
       <button class="modal-tab" id="tab-reg" onclick="switchAuthTab('reg')">Регистрация</button>
     </div>
-
     <div id="auth-login">
       <h3>Вход 👋</h3>
-      <p class="modal-sub">Введи ник и пароль, которые указал при регистрации на этом устройстве.</p>
+      <p class="modal-sub">Введи ник и пароль.</p>
       <label class="f-label">Ник</label><input type="text" id="login-nick" placeholder="Твой ник">
       <label class="f-label">Пароль</label><input type="password" id="login-pass" placeholder="Твой пароль">
       <div class="err" id="login-err"></div>
       <div class="modal-actions"><button class="btn" onclick="doLogin()">Войти</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
     </div>
-
     <div id="auth-reg" style="display:none;">
       <h3>Регистрация 🎉</h3>
-      <p class="modal-sub">Ник выбирается один раз и <b>не меняется никогда</b>. Пароль защищает твой аккаунт — зная один ник, в чужой профиль не войти.</p>
+      <p class="modal-sub">Ник выбирается один раз и <b>не меняется никогда</b>.</p>
       <label class="f-label">Ник (уникальный, навсегда)</label><input type="text" id="reg-nick" placeholder="Например: PrinterMaster">
       <label class="f-label">Телефон</label><input type="tel" id="reg-phone" placeholder="+7 (961) 596-55-66" oninput="formatPhone(this)">
       <label class="f-label">Почта</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
@@ -300,6 +260,7 @@
     </div>
   </div>
 </div>
+
 <script src="script.js"></script>
 </body>
 </html>
