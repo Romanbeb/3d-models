@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чат — 3D МОДЕЛИ | Школа №65</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<header>
+  <div class="menu">
+    <span class="logo">🖨 3D МОДЕЛИ</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="jobs.html">Работа</a>
+      <a href="chat.html" class="active">Чат</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#faq">Вопросы</a>
+      <a href="index.html#suggest">Идея модели</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a class="cart-link" href="index.html">🛒 Корзина<span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    <span class="auth-box">
+      <span id="auth-user-label" class="auth-user" style="display:none;"></span>
+      <button class="auth-btn theme" id="theme-toggle" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+      <button class="auth-btn theme" id="anim-toggle" onclick="toggleAnim()" title="Переливание фона">✨</button>
+      <button class="auth-btn" id="auth-btn" onclick="openAuth()">Войти</button>
+      <button class="auth-btn out" id="auth-out" style="display:none;" onclick="logout()">Выйти</button>
+    </span>
+    <a class="phone-link" href="tel:+79615965566">📞 +7 961 596 55 66</a>
+  </div>
+</header>
+
+<div class="ticker"><span>💬 ОБЩИЙ ЧАТ 3D МОДЕЛЕЙ · 🗨️ ОБСУЖДАЙ МОДЕЛИ · 👋 ЗНАКОМЬСЯ · 📢 НОВОСТИ И ПРОМОКОДЫ · 💬 ОБЩИЙ ЧАТ 3D МОДЕЛЕЙ · </span></div>
+
+<div class="page-box animate-on-scroll" style="display:block; max-width:1100px; margin:30px auto; padding:24px;">
+  <h2 style="text-align:center; margin-bottom:6px;">💬 Общий чат</h2>
+  <p class="section-sub">Общайтесь, обсуждайте модели, задавайте вопросы. Будьте вежливы!</p>
+
+  <div class="chat-layout" style="display:grid; grid-template-columns:1fr 260px; gap:20px; margin-top:20px;">
+
+    <div class="chat-window" style="background:var(--card-bg); border:2px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; height:520px;">
+      <div class="chat-head" style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:var(--chip-bg);">
+        <b>#общий-чат</b>
+        <span style="color:var(--text-sec); font-size:.85rem;" id="chat-online">🟢 онлайн</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages" style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;">
+        <p style="text-align:center; color:var(--text-sec); padding:30px 10px;">Пока никто не писал. Будь первым! 👋</p>
+      </div>
+
+      <div class="chat-input-area" style="border-top:1px solid var(--border); padding:12px; display:flex; gap:10px; background:var(--card-bg);">
+        <input type="text" id="chat-input" placeholder="Напиши сообщение..." style="flex:1; margin:0;" maxlength="500">
+        <button class="btn" onclick="sendChatMessage()" style="padding:10px 18px; font-size:1rem;">Отправить</button>
+      </div>
+    </div>
+
+    <aside class="chat-side" style="background:var(--card-bg); border:2px solid var(--border); border-radius:16px; padding:16px; height:fit-content;">
+      <h3 style="margin-bottom:10px; font-size:1.05rem;">📌 Правила</h3>
+      <p style="color:var(--text-sec); font-size:.85rem; line-height:1.5;">
+        1. Будь вежлив.<br>
+        2. Не спамь.<br>
+        3. По заказам — в MAX.<br>
+        4. Реклама — только с разрешения.
+      </p>
+      <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
+      <h3 style="margin-bottom:10px; font-size:1.05rem;">💡 Подсказка</h3>
+      <p style="color:var(--text-sec); font-size:.85rem; line-height:1.5;">
+        Если открыть чат в двух вкладках — можно проверить, как работают сообщения.
+      </p>
+    </aside>
+
+  </div>
+</div>
+
+<footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
