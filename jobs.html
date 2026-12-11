@@ -89,18 +89,28 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
+      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
-        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов — работай и получай оценки</p>
+        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
         <h3>Заработано</h3>
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Роздано листовок: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        <h3>Примерный заработок</h3>
-        <p style="color:var(--text-sec); font-size:.9rem; line-height:1.5;">5 ₽ за листовку. 50 листовок = 250 ₽. 100 листовок = 500 ₽.</p>
+        
+        <h3>💬 Чат с Админом</h3>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
+           <!-- Сообщения будут тут -->
+        </div>
+        <div style="display:flex; gap:8px;">
+           <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
+           <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
+        </div>
       </div>
+      
+      <!-- Правая колонка -->
       <div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>📖 Гайд: как работать</h3>
@@ -112,8 +122,8 @@
           </p>
         </div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
-          <h3>Отзывы о моей работе</h3>
-          <p style="color:var(--text-sec); font-size:.9rem; margin-top:8px;">Пока нет отзывов. Поработай — и они появятся здесь.</p>
+          <h3>Примерный заработок</h3>
+          <p style="color:var(--text-sec); font-size:.9rem; line-height:1.5;">5 ₽ за листовку. 50 листовок = 250 ₽. 100 листовок = 500 ₽.</p>
         </div>
       </div>
     </div>
@@ -126,30 +136,45 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
+      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
-        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов — работай и получай оценки</p>
+        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
         <h3>Заработано</h3>
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Доставлено заказов: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        <h3>Примерный заработок</h3>
-        <p style="color:var(--text-sec); font-size:.9rem; line-height:1.5;">60 ₽ за доставку. 5 доставок = 300 ₽.</p>
+        
+        <h3>💬 Чат с Админом</h3>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
+           <!-- Сообщения будут тут -->
+        </div>
+        <div style="display:flex; gap:8px;">
+           <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
+           <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
+        </div>
       </div>
+      
+      <!-- Правая колонка -->
       <div>
+        <!-- БЛОК ЗАКАЗОВ ПЕРЕМЕЩЕН СЮДА -->
+        <div id="courier-orders" style="margin-bottom:16px; background:var(--card-bg); padding:20px; border-radius:14px; border:2px dashed var(--accent);">
+          <h3>Новые заказы на доставку</h3>
+          <div id="courier-orders-list" style="margin-top:15px;">
+            <p style="color:var(--text-sec);">Загрузка заказов...</p>
+          </div>
+        </div>
+
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>🗺 Яндекс Карта — куда ехать</h3>
-          <div style="width:100%; height:220px; background:var(--photo-bg); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--text-sec); margin-top:8px;">
+          <div style="width:100%; height:180px; background:var(--photo-bg); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--text-sec); margin-top:8px;">
             [ Здесь будет встроенная Яндекс Карта с адресами заказов ]
           </div>
         </div>
-        <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
-          <h3>Новые запросы на доставку</h3>
-          <p style="color:var(--text-sec); font-size:.9rem; margin-top:8px;">Пока нет новых заказов. Следи за обновлениями в группе MAX.</p>
-        </div>
-        <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:2px solid var(--accent);">
+        
+        <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
           <h3>Калькулятор доставки</h3>
           <p class="speed-note" style="margin-top:6px;">Отмечай пункты — сумма пересчитается.</p>
           <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
@@ -181,18 +206,28 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
+      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
-        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов — работай и получай оценки</p>
+        <p style="color:var(--text-sec); font-size:.9rem;">Пока нет отзывов</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
         <h3>Заработано</h3>
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Продано моделей: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        <h3>Примерный заработок</h3>
-        <p style="color:var(--text-sec); font-size:.9rem; line-height:1.5;">35% с каждой продажи. Модель за 100 ₽ = твои 35 ₽.</p>
+        
+        <h3>💬 Чат с Админом</h3>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
+           <!-- Сообщения будут тут -->
+        </div>
+        <div style="display:flex; gap:8px;">
+           <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
+           <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
+        </div>
       </div>
+      
+      <!-- Правая колонка -->
       <div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>📖 Гайд: как работать</h3>
@@ -214,8 +249,8 @@
           <p style="color:var(--text-sec); font-size:.9rem; margin-top:8px;">Пока нет продаж.</p>
         </div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
-          <h3>Отзывы о моей работе</h3>
-          <p style="color:var(--text-sec); font-size:.9rem; margin-top:8px;">Пока нет отзывов. Поработай — и они появятся здесь.</p>
+          <h3>Примерный заработок</h3>
+          <p style="color:var(--text-sec); font-size:.9rem; margin-top:8px;">35% с каждой продажи. Модель за 100 ₽ = твои 35 ₽.</p>
         </div>
       </div>
     </div>
@@ -225,27 +260,32 @@
 
 <footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
 
+<!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
 <div class="modal" id="auth-modal" onclick="if(event.target===this)closeAuth()">
   <div class="modal-box">
     <div class="modal-tabs">
       <button class="modal-tab active" id="tab-login" onclick="switchAuthTab('login')">Войти</button>
       <button class="modal-tab" id="tab-reg" onclick="switchAuthTab('reg')">Регистрация</button>
     </div>
+
     <div id="auth-login">
       <h3>Вход 👋</h3>
-      <p class="modal-sub">Введи ник и пароль.</p>
-      <label class="f-label">Ник</label><input type="text" id="login-nick" placeholder="Твой ник">
-      <label class="f-label">Пароль</label><input type="password" id="login-pass" placeholder="Твой пароль">
+      <p class="modal-sub">Введи почту и пароль, которые указал при регистрации.</p>
+      <label class="f-label">Почта (Email)</label>
+      <input type="email" id="login-nick" placeholder="Твоя почта">
+      <label class="f-label">Пароль</label>
+      <input type="password" id="login-pass" placeholder="Твой пароль">
       <div class="err" id="login-err"></div>
       <div class="modal-actions"><button class="btn" onclick="doLogin()">Войти</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
     </div>
+
     <div id="auth-reg" style="display:none;">
       <h3>Регистрация 🎉</h3>
       <p class="modal-sub">Ник выбирается один раз и <b>не меняется никогда</b>.</p>
       <label class="f-label">Ник (уникальный, навсегда)</label><input type="text" id="reg-nick" placeholder="Например: PrinterMaster">
       <label class="f-label">Телефон</label><input type="tel" id="reg-phone" placeholder="+7 (961) 596-55-66" oninput="formatPhone(this)">
-      <label class="f-label">Почта</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
-      <label class="f-label">Пароль (минимум 4 символа)</label><input type="password" id="reg-pass" placeholder="Придумай пароль">
+      <label class="f-label">Почта (Email)</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
+      <label class="f-label">Пароль (минимум 6 символов)</label><input type="password" id="reg-pass" placeholder="Придумай пароль">
       <label class="f-label">Повтори пароль</label><input type="password" id="reg-pass2" placeholder="Ещё раз">
       <div class="err" id="reg-err"></div>
       <div class="modal-actions"><button class="btn" onclick="doRegister()">Создать аккаунт</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
@@ -253,6 +293,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>
