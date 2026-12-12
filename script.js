@@ -1025,23 +1025,39 @@ async function doRegister() {
   btn.textContent = "Создаём...";
   btn.disabled = true;
 
+  // 1. Создаем пользователя
   const { data, error } = await sb.auth.signUp({
     email: email,
     password: p1,
     options: { data: { nick: nick, phone: phone } }
   });
 
-  btn.textContent = oldText;
-  btn.disabled = false;
-
   if (error) {
+    btn.textContent = oldText;
+    btn.disabled = false;
     errEl.textContent = "Ошибка: " + error.message;
     return;
   }
 
   if (data.user) {
+    // Создаем профиль
     await sb.from("profiles").insert([{ user_id: data.user.id, nick: nick, role: "client" }]);
-    alert("🎉 Аккаунт создан! Ник «" + nick + "» закреплён за тобой.");
+    
+    // 2. МАГИЯ: Сразу же принудительно входим в аккаунт
+    const { error: loginError } = await sb.auth.signInWithPassword({
+      email: email,
+      password: p1
+    });
+
+    btn.textContent = oldText;
+    btn.disabled = false;
+
+    if (loginError) {
+      errEl.textContent = "Аккаунт создан, но войти не удалось: " + loginError.message;
+      return;
+    }
+
+    alert("🎉 Аккаунт создан! Добро пожаловать.");
     closeAuth();
     if (document.getElementById("job-auth-required")) renderJobsPage();
   }
