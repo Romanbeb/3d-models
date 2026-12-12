@@ -416,3 +416,62 @@ footer a{color:var(--accent-dark);font-weight:bold}
   .checkout-compact-container h2{font-size:1.3rem}
   .pay-qr{width:180px;height:180px}
 }
+/* ===================================================== */
+/*   МОБИЛЬНАЯ АДАПТАЦИЯ (ТЕЛЕФОНЫ И ПЛАНШЕТЫ)           */
+/* ===================================================== */
+
+@media (max-width: 800px) {
+  /* 1. СТРАНИЦА ЧАТА */
+  .chat-layout {
+    grid-template-columns: 1fr !important; /* Ставим чат и правила друг под другом */
+    gap: 15px !important;
+  }
+  .chat-side {
+    position: static !important; /* Отключаем "прилипание" при скролле */
+  }
+  .chat-window {
+    height: 60vh !important; /* Даем чату нормальную высоту на телефоне */
+    min-height: 400px;
+  }
+  .chat-input-area {
+    flex-direction: column; /* Кнопка отправки уезжает под поле ввода */
+  }
+  .chat-input-area input {
+    width: 100%;
+  }
+
+  /* 2. СТРАНИЦА РАБОТЫ (ЛИЧНЫЕ КАБИНЕТЫ) */
+  .dash-grid {
+    grid-template-columns: 1fr !important; /* Левая и правая колонки встают друг под друга */
+    gap: 15px !important;
+  }
+  .job-dashboard > div {
+    padding: 15px !important; /* Уменьшаем отступы внутри кабинетов */
+  }
+
+  /* 3. СТРАНИЦА ОПЛАТЫ (ЧЕК) */
+  .checkout-compact-container {
+    grid-template-columns: 1fr !important; /* Чек и блок оплаты встают друг под друга */
+    padding: 0 10px !important;
+    gap: 20px !important;
+  }
+
+  /* 4. ОБЩИЕ КОНТЕЙНЕРЫ И ШАПКА */
+  .page-box {
+    padding: 15px !important;
+    margin: 15px auto !important;
+    width: 95% !important;
+  }
+  .menu {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .menu nav {
+    justify-content: center;
+  }
+  .auth-box {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
