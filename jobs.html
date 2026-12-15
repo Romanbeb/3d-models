@@ -37,7 +37,6 @@
 
 <div class="page-box" style="display:block; max-width:1100px; margin:30px auto; padding:30px;">
 
-  <!-- ЭКРАН: НЕ ЗАРЕГИСТРИРОВАН -->
   <div id="job-auth-required" class="animate-on-scroll" style="text-align:center; padding:40px 16px; background:var(--card-bg); border-radius:16px; border:2px dashed var(--accent);">
     <div style="font-size:3rem; margin-bottom:10px;">💼</div>
     <h2 style="margin-bottom:10px;">Работа в 3D МОДЕЛЯХ</h2>
@@ -49,7 +48,6 @@
     <p class="speed-note" style="margin-top:16px;">После входа этот экран исчезнет и появятся 3 профессии.</p>
   </div>
 
-  <!-- ЭКРАН: ВЫБОР ПРОФЕССИИ -->
   <div id="job-selection" style="display:none;">
     <h2 style="text-align:center; margin-bottom:8px;">Выбери, кем хочешь работать</h2>
     <p class="section-sub">От меньшего заработка к большему. Вступить можно только в одну профессию.</p>
@@ -89,7 +87,6 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
-      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
@@ -99,18 +96,13 @@
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Роздано листовок: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        
         <h3>💬 Чат с Админом</h3>
-        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
-           <!-- Сообщения будут тут -->
-        </div>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;"></div>
         <div style="display:flex; gap:8px;">
            <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
            <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
         </div>
       </div>
-      
-      <!-- Правая колонка -->
       <div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>📖 Гайд: как работать</h3>
@@ -136,7 +128,6 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
-      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
@@ -146,20 +137,14 @@
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Доставлено заказов: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        
         <h3>💬 Чат с Админом</h3>
-        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
-           <!-- Сообщения будут тут -->
-        </div>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;"></div>
         <div style="display:flex; gap:8px;">
            <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
            <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
         </div>
       </div>
-      
-      <!-- Правая колонка -->
       <div>
-        <!-- БЛОК ЗАКАЗОВ ПЕРЕМЕЩЕН СЮДА -->
         <div id="courier-orders" style="margin-bottom:16px; background:var(--card-bg); padding:20px; border-radius:14px; border:2px dashed var(--accent);">
           <h3>Новые заказы на доставку</h3>
           <div id="courier-orders-list" style="margin-top:15px;">
@@ -169,8 +154,9 @@
 
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>🗺 Яндекс Карта — куда ехать</h3>
-          <div style="width:100%; height:180px; background:var(--photo-bg); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--text-sec); margin-top:8px;">
-            [ Здесь будет встроенная Яндекс Карта с адресами заказов ]
+          <!-- ВСТАВЛЕНА КАРТА -->
+          <div style="width:100%; height:220px; background:var(--photo-bg); border-radius:10px; overflow:hidden; margin-top:8px;">
+            <iframe src="https://api-maps.yandex.ru/frame/v1/-/CXTZeZ4y" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="border:none;"></iframe>
           </div>
         </div>
         
@@ -206,7 +192,6 @@
       <button class="btn btn-secondary" onclick="leaveJob()">Сменить профессию</button>
     </div>
     <div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;" class="dash-grid">
-      <!-- Левая колонка -->
       <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border);">
         <h3>Мой рейтинг</h3>
         <div style="font-size:1.5rem; color:#ddd; letter-spacing:2px; margin:6px 0;">☆☆☆☆☆</div>
@@ -216,18 +201,13 @@
         <p style="font-size:1.6rem; font-weight:bold; color:var(--accent-dark); margin:6px 0;">0 ₽</p>
         <p style="color:var(--text-sec); font-size:.9rem;">Продано моделей: 0 шт.</p>
         <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
-        
         <h3>💬 Чат с Админом</h3>
-        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;">
-           <!-- Сообщения будут тут -->
-        </div>
+        <div class="worker-chat-box" style="height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin:10px 0; display:flex; flex-direction:column; gap:8px;"></div>
         <div style="display:flex; gap:8px;">
            <input type="text" class="worker-chat-input" placeholder="Ответить..." style="flex:1; padding:8px; font-size:.9rem; margin:0;">
            <button class="btn" onclick="sendWorkerMessage()" style="padding:8px 12px; font-size:.9rem;">➤</button>
         </div>
       </div>
-      
-      <!-- Правая колонка -->
       <div>
         <div style="background:var(--chip-bg); border-radius:14px; padding:20px; border:1px solid var(--border); margin-bottom:16px;">
           <h3>📖 Гайд: как работать</h3>
@@ -270,7 +250,7 @@
 
     <div id="auth-login">
       <h3>Вход 👋</h3>
-      <p class="modal-sub">Введи почту и пароль, которые указал при регистрации.</p>
+      <p class="modal-sub">Введи почту и пароль.</p>
       <label class="f-label">Почта (Email)</label>
       <input type="email" id="login-nick" placeholder="Твоя почта">
       <label class="f-label">Пароль</label>
@@ -292,7 +272,7 @@
     </div>
   </div>
 </div>
-<input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>

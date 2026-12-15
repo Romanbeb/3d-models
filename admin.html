@@ -13,48 +13,157 @@
     <span class="logo">🖨 3D МОДЕЛИ</span>
     <nav>
       <a href="index.html">Главная</a>
+      <a href="index.html#catalog">Каталог</a>
       <a href="jobs.html">Работа</a>
       <a href="chat.html">Чат</a>
-      <a href="admin.html" class="active" style="color:red; font-weight:bold;">👑 Админка</a>
+      <a href="about.html">О нас</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#faq">Вопросы</a>
     </nav>
     <a class="cart-link" href="index.html">🛒 Корзина</a>
     <span class="auth-box">
       <span id="auth-user-label" class="auth-user" style="display:none;"></span>
+      <button class="auth-btn theme" id="theme-toggle" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+      <button class="auth-btn theme" id="anim-toggle" onclick="toggleAnim()" title="Переливание фона">✨</button>
       <button class="auth-btn" id="auth-btn" onclick="openAuth()">Войти</button>
       <button class="auth-btn out" id="auth-out" style="display:none;" onclick="logout()">Выйти</button>
     </span>
+    <a class="phone-link" href="tel:+79615965566">📞 +7 961 596 55 66</a>
   </div>
 </header>
 
-<div class="page-box" style="display:block; max-width:1100px; margin:30px auto; padding:30px;">
-  <h2>👑 Панель Администратора</h2>
-  <p style="color:var(--text-sec); margin-bottom:20px;">Здесь ты можешь писать задания курьерам, продавцам и рекламщикам.</p>
+<div class="page-box" style="display:block;max-width:1200px;margin:30px auto;padding:24px;">
+  <h2 style="margin-bottom:8px;">👑 Панель Администратора</h2>
+  <p class="speed-note" style="margin:0 0 20px;">Управление магазином 3D МОДЕЛИ.</p>
 
-  <div style="display:grid; grid-template-columns:300px 1fr; gap:20px;" class="dash-grid">
-    <!-- Список работников -->
-    <div style="background:var(--chip-bg); padding:20px; border-radius:14px;">
-      <h3>Выбери работника</h3>
-      <div id="admin-worker-list" style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
-        <p style="color:var(--text-sec);">Загрузка...</p>
-      </div>
+  <div id="admin-tabs" class="admin-tabs">
+    <button class="admin-tab active" data-tab="dashboard" onclick="showAdminTab('dashboard', this)">📊 Дашборд</button>
+    <button class="admin-tab" data-tab="orders" onclick="showAdminTab('orders', this)">📋 Заказы <span id="admin-orders-badge" class="nav-badge" style="display:none;">!</span></button>
+    <button class="admin-tab" data-tab="workers" onclick="showAdminTab('workers', this)">👥 Работники</button>
+    <button class="admin-tab" data-tab="chats" onclick="showAdminTab('chats', this)">💬 Чаты</button>
+    <button class="admin-tab" data-tab="promocodes" onclick="showAdminTab('promocodes', this)">🎟️ Промокоды</button>
+    <button class="admin-tab" data-tab="abuse" onclick="showAdminTab('abuse', this)">🔥 Абьюз</button>
+    <button class="admin-tab" data-tab="prices" onclick="showAdminTab('prices', this)">💰 Цены</button>
+    <button class="admin-tab" data-tab="reviews" onclick="showAdminTab('reviews', this)">⭐ Отзывы</button>
+    <button class="admin-tab" data-tab="content" onclick="showAdminTab('content', this)">📝 Контент</button>
+    <button class="admin-tab" data-tab="log" onclick="showAdminTab('log', this)">📜 Лог</button>
+  </div>
+
+  <!-- 1. Дашборд -->
+  <div id="admin-tab-dashboard" class="admin-panel">
+    <h3>Сводка</h3>
+    <div class="dash-stats">
+      <div class="dash-stat"><b id="stat-today-rev">—</b><span>Выручка сегодня</span></div>
+      <div class="dash-stat"><b id="stat-week-rev">—</b><span>Выручка за 7 дней</span></div>
+      <div class="dash-stat"><b id="stat-today-orders">—</b><span>Заказов сегодня</span></div>
+      <div class="dash-stat"><b id="stat-week-orders">—</b><span>Заказов за 7 дней</span></div>
+      <div class="dash-stat"><b id="stat-today-margin">—</b><span>Маржа сегодня</span></div>
+      <div class="dash-stat"><b id="stat-avg-check">—</b><span>Средний чек</span></div>
     </div>
+    <h3 style="margin-top:24px;">Топ-3 модели</h3>
+    <div id="admin-top-models"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
 
-    <!-- Чат с работником -->
-    <div style="background:var(--card-bg); border:2px solid var(--border); border-radius:14px; display:flex; flex-direction:column; height:500px;">
-      <div style="padding:15px; border-bottom:1px solid var(--border); background:var(--chip-bg);">
-        <b id="admin-chat-title">Чат с работником</b>
+  <!-- 2. Заказы -->
+  <div id="admin-tab-orders" class="admin-panel" style="display:none;">
+    <h3>Все заказы</h3>
+    <div id="admin-orders-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
+
+  <!-- 3. Работники -->
+  <div id="admin-tab-workers" class="admin-panel" style="display:none;">
+    <h3>Управление персоналом</h3>
+    <div id="admin-worker-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px;margin-top:15px;"></div>
+  </div>
+
+  <!-- 4. Чаты -->
+  <div id="admin-tab-chats" class="admin-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;" class="dash-grid">
+      <div style="background:var(--chip-bg);padding:20px;border-radius:14px;">
+        <h3>Выбери работника</h3>
+        <div id="admin-chat-list" style="display:flex;flex-direction:column;gap:10px;margin-top:15px;"></div>
       </div>
-      <div id="admin-chat-messages" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:10px;">
-        <p style="color:var(--text-sec); text-align:center;">Выбери работника слева, чтобы написать ему задание.</p>
-      </div>
-      <div style="padding:15px; border-top:1px solid var(--border); display:flex; gap:10px;">
-        <input type="text" id="admin-chat-input" placeholder="Напиши задание (например: подойди к классу 12 в 14:00)..." style="flex:1; margin:0;">
-        <button class="btn" onclick="sendAdminMessage()">Отправить</button>
+      <div style="background:var(--card-bg);border:2px solid var(--border);border-radius:14px;display:flex;flex-direction:column;height:500px;">
+        <div style="padding:15px;border-bottom:1px solid var(--border);background:var(--chip-bg);">
+          <b id="admin-chat-title">Чат с работником</b>
+        </div>
+        <div id="admin-chat-messages" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="padding:15px;border-top:1px solid var(--border);display:flex;gap:10px;">
+          <input type="text" id="admin-chat-input" placeholder="Напиши задание..." style="flex:1;margin:0;">
+          <button class="btn" onclick="sendAdminMessage()">Отправить</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- 5. Промокоды -->
+  <div id="admin-tab-promocodes" class="admin-panel" style="display:none;">
+    <h3>Промокоды</h3>
+    <p class="speed-note">Одноразовые и многоразовые. Код <b>gift</b> — 25%, одноразовый.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;">
+      <input type="text" id="new-promo-code" placeholder="КОД (латиницей)" style="max-width:200px;margin:0;">
+      <input type="number" id="new-promo-percent" placeholder="%" style="max-width:100px;margin:0;">
+      <button class="btn" onclick="createPromo()">Добавить</button>
+    </div>
+    <div id="admin-promocodes-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
+
+  <!-- 6. Абьюз -->
+  <div id="admin-tab-abuse" class="admin-panel" style="display:none;">
+    <h3>🔥 Режим «Абьюз»</h3>
+    <p class="speed-note">Скидка 35% на все товары, все скорости по цене обычной. Длится 1 час. Только для админа.</p>
+    <div id="admin-abuse-status" style="background:var(--chip-bg);padding:20px;border-radius:14px;margin:16px 0;">
+      <p>Загрузка...</p>
+    </div>
+    <button class="btn" id="admin-abuse-toggle" onclick="toggleAbuseMode()">Включить на 1 час</button>
+  </div>
+
+  <!-- 7. Цены (ИСПРАВЛЕННОЕ ОПИСАНИЕ) -->
+  <div id="admin-tab-prices" class="admin-panel" style="display:none;">
+    <h3>Цены и скорости</h3>
+    <div class="speed-note" style="line-height:1.8;margin-top:12px;">
+      <b>Формула:</b> цена = вес × ставка_пластика × 2.5 × множитель_скорости.<br>
+      <b>Себестоимость</b> (для расчёта маржи) = вес × ставка_пластика.<br>
+      <b>Ставка пластика не меняется.</b><br><br>
+      <b>Множители скоростей (скорость принтера):</b><br>
+      • Очень медленная (25%) — <b>×1.5</b><br>
+      • Медленная (50%) — <b>×1.25</b><br>
+      • Обычная (100%) — <b>×1</b><br>
+      • Быстрая (150%) — <b>×0.75</b><br>
+      • Очень быстрая (200%) — <b>×0.5</b><br><br>
+      <b>При абьюзе:</b> все скорости становятся по цене обычной, затем −35% на всё.<br>
+      <b>Минимальная цена:</b> не ниже себестоимость × 1.1 (на практике не срабатывает при текущих коэффициентах — запас на будущее).
+    </div>
+  </div>
+
+  <!-- 8. Отзывы -->
+  <div id="admin-tab-reviews" class="admin-panel" style="display:none;">
+    <h3>Модерация отзывов</h3>
+    <div id="admin-reviews-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
+
+  <!-- 9. Контент -->
+  <div id="admin-tab-content" class="admin-panel" style="display:none;">
+    <h3>Контент сайта</h3>
+    <p class="speed-note">Простые пары «ключ — значение» для текстов/FAQ.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;">
+      <input type="text" id="new-content-key" placeholder="ключ" style="max-width:200px;margin:0;">
+      <input type="text" id="new-content-value" placeholder="значение" style="flex:1;min-width:200px;margin:0;">
+      <button class="btn" onclick="saveContent()">Сохранить</button>
+    </div>
+    <div id="admin-content-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
+
+  <!-- 10. Лог -->
+  <div id="admin-tab-log" class="admin-panel" style="display:none;">
+    <h3>Лог действий</h3>
+    <div id="admin-log-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+  </div>
+
 </div>
-<input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+
+<footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>

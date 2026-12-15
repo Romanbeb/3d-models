@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О нас — 3D МОДЕЛИ | Школа №65</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="menu">
+    <span class="logo">🖨 3D МОДЕЛИ</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="jobs.html">Работа</a>
+      <a href="chat.html">Чат</a>
+      <a href="about.html" class="active">О нас</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <a class="cart-link" href="index.html">🛒 Корзина<span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    <span class="auth-box">
+      <span id="auth-user-label" class="auth-user" style="display:none;"></span>
+      <button class="auth-btn theme" id="theme-toggle" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+      <button class="auth-btn theme" id="anim-toggle" onclick="toggleAnim()" title="Переливание фона">✨</button>
+      <button class="auth-btn" id="auth-btn" onclick="openAuth()">Войти</button>
+      <button class="auth-btn out" id="auth-out" style="display:none;" onclick="logout()">Выйти</button>
+    </span>
+    <a class="phone-link" href="tel:+79615965566">📞 +7 961 596 55 66</a>
+  </div>
+</header>
+
+<div class="ticker"><span>🏫 МЫ — КОМАНДА ШКОЛЫ №65 · 🖨 ПЕЧАТАЕМ САМИ · 🎒 ЗАБРАТЬ У ШКОЛЫ · 🚚 КУРЬЕР 59 ₽ · 🎨 7 ВИДОВ ПЛАСТИКА · 💼 НАША КОМАНДА · </span></div>
+
+<section class="about-hero animate-on-scroll" style="max-width:1100px;margin:30px auto;padding:50px 20px;text-align:center;background:var(--hero-bg);border-radius:16px;border:1px solid var(--border);">
+  <div class="school-tag">🏫 Работаем при школе №65</div>
+  <h1 style="font-size:2.2rem;margin-bottom:14px;">О нас и нашей команде</h1>
+  <p style="color:var(--hero-sub);font-size:1.1rem;line-height:1.6;max-width:700px;margin:0 auto;">
+    Мы — небольшая команда учеников из школы №65, которая влюблена в 3D-печать. Сами подбираем модели, сами печатаем, сами проверяем каждую перед передачей и доставляем прямо в руки.
+  </p>
+</section>
+
+<section class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <h2 style="text-align:center;margin-bottom:22px;">Наши принципы</h2>
+  <div class="features">
+    <div class="feature"><h3>🎨 Честная цена</h3><p>Считаем по граммам: видишь, из чего складывается сумма. Без скрытых накруток.</p></div>
+    <div class="feature"><h3>🛡️ Проверка каждой модели</h3><p>Каждую модель проверяем вручную — брак не отправляем.</p></div>
+    <div class="feature"><h3>🤝 Открытость</h3><p>Все новости, промокоды и статусы — в нашей группе в MAX.</p></div>
+    <div class="feature"><h3>💡 Идеи клиентов</h3><p>Печатаем не только из каталога — приноси свою идею, обсудим.</p></div>
+  </div>
+</section>
+
+<section class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <h2 style="text-align:center;margin-bottom:22px;">Наша команда</h2>
+  <p class="section-sub">Курьеры, продавцы и листовщики — все свои, из школы №65.</p>
+
+  <h3 style="margin:24px 0 12px;text-align:center;">🚚 Курьеры</h3>
+  <div id="team-couriers" class="team-grid">
+    <div class="team-card"><div class="team-photo">📷</div><b>Курьер 1</b><small>Доставит быстро и в срок</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Курьер 2</b><small>Всегда на связи</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Курьер 3</b><small>Знает все дворы</small></div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;text-align:center;">🧑‍💼 Продавцы</h3>
+  <div id="team-sellers" class="team-grid">
+    <div class="team-card"><div class="team-photo">📷</div><b>Продавец 1</b><small>Поможет выбрать модель</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Продавец 2</b><small>Отвечает на вопросы</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Продавец 3</b><small>Продаёт в школе</small></div>
+  </div>
+
+  <h3 style="margin:24px 0 12px;text-align:center;">📢 Листовщики</h3>
+  <div id="team-advertisers" class="team-grid">
+    <div class="team-card"><div class="team-photo">📷</div><b>Листовщик 1</b><small>Раздаёт флаеры</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Листовщик 2</b><small>Приводит клиентов</small></div>
+    <div class="team-card"><div class="team-photo">📷</div><b>Листовщик 3</b><small>Всегда с листовками</small></div>
+  </div>
+</section>
+
+<section class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <h2 style="text-align:center;margin-bottom:22px;">Как мы работаем</h2>
+  <div class="features">
+    <div class="feature"><h3>1. Заказ</h3><p>Выбираешь модель, цвет, скорость печати. Оформляешь заказ.</p></div>
+    <div class="feature"><h3>2. Печать</h3><p>Печатаем сами. Срок — до следующего рабочего дня.</p></div>
+    <div class="feature"><h3>3. Проверка</h3><p>Проверяем модель вручную. Если брак — перепечатываем.</p></div>
+    <div class="feature"><h3>4. Получение</h3><p>Забираешь у школы №65 или вызываешь курьера за 59 ₽.</p></div>
+  </div>
+</section>
+
+<section class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <div class="max-block" style="max-width:900px;margin:0 auto;">
+    <h3>🔎 Ищешь другие модели?</h3>
+    <p>На сайте Printables очень много интересных моделей — можешь поискать понравившееся и заказать печать у нас.</p>
+    <a class="btn" href="https://www.printables.com/" target="_blank" rel="noopener" style="margin-top:12px;">Открыть Printables ↗</a>
+  </div>
+</section>
+
+<section class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <div class="max-block" style="max-width:900px;margin:0 auto;">
+    <h3>💡 Есть идея модели?</h3>
+    <p>Напиши свою идею в группу в MAX — обсудим размеры, цвет и цену.</p>
+    <a class="btn-max" href="https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk" target="_blank" rel="noopener">Написать идею в MAX 👋</a>
+  </div>
+</section>
+
+<section id="contacts" class="animate-on-scroll" style="max-width:1100px;margin:40px auto;padding:0 20px;">
+  <h2 style="text-align:center;margin-bottom:22px;">Контакты</h2>
+  <p style="text-align:center;font-size:1.2rem;">
+    Телефон: <a href="tel:+79615965566" style="color:var(--accent-dark);font-weight:bold;">+7 961 596 55 66</a><br><br>
+    Школа №65 — забрать модель можно прямо у школы 🎒<br><br>
+    Группа в MAX: <a href="https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk" style="color:var(--accent-dark);font-weight:bold;">нажми, чтобы вступить</a>
+  </p>
+</section>
+
+<footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
+
+<a class="call-fab" href="tel:+79615965566">📞</a>
+<button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
+
+<div class="modal" id="auth-modal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal-box">
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchAuthTab('login')">Войти</button>
+      <button class="modal-tab" id="tab-reg" onclick="switchAuthTab('reg')">Регистрация</button>
+    </div>
+    <div id="auth-login">
+      <h3>Вход 👋</h3>
+      <p class="modal-sub">Введи почту и пароль.</p>
+      <label class="f-label">Почта (Email)</label>
+      <input type="email" id="login-nick" placeholder="Твоя почта">
+      <label class="f-label">Пароль</label>
+      <input type="password" id="login-pass" placeholder="Твой пароль">
+      <div class="err" id="login-err"></div>
+      <div class="modal-actions"><button class="btn" onclick="doLogin()">Войти</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
+    </div>
+    <div id="auth-reg" style="display:none;">
+      <h3>Регистрация 🎉</h3>
+      <p class="modal-sub">Ник выбирается один раз и <b>не меняется никогда</b>.</p>
+      <label class="f-label">Ник (уникальный, навсегда)</label><input type="text" id="reg-nick" placeholder="Например: PrinterMaster">
+      <label class="f-label">Телефон</label><input type="tel" id="reg-phone" placeholder="+7 (961) 596-55-66" oninput="formatPhone(this)">
+      <label class="f-label">Почта (Email)</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
+      <label class="f-label">Пароль (минимум 6 символов)</label><input type="password" id="reg-pass" placeholder="Придумай пароль">
+      <label class="f-label">Повтори пароль</label><input type="password" id="reg-pass2" placeholder="Ещё раз">
+      <div class="err" id="reg-err"></div>
+      <div class="modal-actions"><button class="btn" onclick="doRegister()">Создать аккаунт</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>

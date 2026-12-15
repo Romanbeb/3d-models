@@ -24,21 +24,17 @@
   </div>
 </header>
 
-<div class="checkout-compact-container" style="max-width:1100px; margin:30px auto; padding:0 16px; display:grid; grid-template-columns:1fr 1fr; gap:24px;" id="checkout-container">
+<div class="checkout-compact-container" id="checkout-container">
 
   <div>
-    <h2 style="margin-bottom:16px;">🧾 Чек заказа</h2>
+    <h2>🧾 Чек заказа</h2>
     <div style="background:var(--card-bg); border:2px solid var(--border); border-radius:14px; padding:22px;">
       <div style="border-bottom:2px dashed var(--border); padding-bottom:10px; margin-bottom:14px;">
         <div style="font-weight:bold; font-size:1.05rem;">3D МОДЕЛИ — школа №65</div>
         <div style="color:var(--text-sec); font-size:.85rem;">Подтверждение <span id="receipt-no">№ 3D-000000</span></div>
       </div>
 
-      <div id="receipt-items" style="margin-bottom:14px; font-size:.95rem;">
-        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:6px 0;">
-          <span>Драконье яйцо (Белый, Обычная)</span><b>— ₽</b>
-        </div>
-      </div>
+      <div id="receipt-items" style="margin-bottom:14px; font-size:.95rem;"></div>
 
       <div style="display:flex; justify-content:space-between; padding:3px 0; font-size:.95rem;"><span>Сумма за модели:</span><b id="receipt-total">— ₽</b></div>
       <div id="receipt-promo" style="display:flex; justify-content:space-between; color:#66bb6a; padding:3px 0; font-size:.95rem;"></div>
@@ -54,14 +50,12 @@
       <div style="margin-bottom:10px; font-size:.95rem;"><b>Способ получения:</b><br><span id="receipt-pickup" style="color:var(--text-sec);">Заберу у школы №65</span></div>
       <div style="margin-bottom:10px; font-size:.95rem;"><b>Заказчик:</b><br><span id="receipt-customer" style="color:var(--text-sec);">—</span></div>
 
-      <div class="policy-warn" style="margin-top:14px; font-size:.85rem;">
-        ⚠️ Если вы <b>3 раза</b> оформили заказ, но не оплатили или отказались без причины — мы можем повысить вам цены.
-      </div>
+      <div class="policy-warn" style="border-color:var(--border); background:var(--chip-bg); color:var(--text-sec);">Оплата производится до начала печати. Готовый заказ хранится у школы №65 в течение 3 рабочих дней.</div>
     </div>
   </div>
 
   <div>
-    <h2 style="margin-bottom:16px;">💳 Оплата</h2>
+    <h2>💳 Оплата</h2>
     <div class="pay-block" id="pay-block" style="margin-top:0;">
       <span class="pay-check">✅</span>
       <div class="pay-arrow">↓</div>
@@ -77,13 +71,14 @@
       <p style="font-size:.88rem; color:var(--text-sec); margin-bottom:10px;">Наведи камеру банковского приложения на QR — или нажми кнопку:</p>
       <a class="btn" id="pay-link" href="#" target="_blank" rel="noopener" style="width:100%;">💳 Перевести через Т-Банк</a>
 
-      <div class="pay-steps" style="font-size:.88rem;">
-        <b>Как оплатить:</b><br>
-        1. Отсканируй QR или открой ссылку.<br>
-        2. Введи сумму <b>ровно</b> как в красной строке.<br>
-        3. Переведи — и напиши нам в MAX, что оплатил.<br>
-        4. Мы подтвердим заказ и начнём печать.
+      <!-- НОВЫЙ БЛОК С ГАЛОЧКОЙ -->
+      <div class="pay-steps" style="text-align:center; margin-top:15px; padding:15px; background:rgba(76,175,80,.1); border:2px solid #4caf50; border-radius:10px;">
+        <div style="font-size:2rem; margin-bottom:10px;">✅</div>
+        <b style="font-size:1.1rem; color:#4caf50;">Заказ успешно отправлен!</b><br>
+        <p style="margin-top:5px; font-size:0.95rem; color:var(--text-main);">Ты можешь отслеживать его статус в разделе <b>«Мои заказы»</b> (кнопка в шапке сайта).</p>
+        <p style="font-size:0.85rem; color:var(--text-sec); margin-top:10px;">📸 Пожалуйста, сохрани этот чек (сделай скриншот) на всякий случай, чтобы у тебя остались доказательства оплаты.</p>
       </div>
+
     </div>
 
     <p class="speed-note" style="margin-top:14px;">Вопросы? Звони: <a href="tel:+79615965566" style="color:var(--accent-dark);font-weight:bold;">+7 961 596 55 66</a></p>
@@ -92,7 +87,7 @@
 </div>
 
 <footer style="margin-top:30px;">🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
-<input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
