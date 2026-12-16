@@ -47,6 +47,7 @@
     <button class="admin-tab" data-tab="reviews" onclick="showAdminTab('reviews', this)">⭐ Отзывы</button>
     <button class="admin-tab" data-tab="content" onclick="showAdminTab('content', this)">📝 Контент</button>
     <button class="admin-tab" data-tab="log" onclick="showAdminTab('log', this)">📜 Лог</button>
+    <button class="admin-tab" data-tab="users" onclick="showAdminTab('users', this)">👤 Пользователи</button>
   </div>
 
   <!-- 1. Дашборд -->
@@ -77,6 +78,7 @@
   </div>
 
   <!-- 4. Чаты -->
+   <button class="btn" style="margin-bottom:10px;" onclick="promptPin()">📌 Закрепить сообщение в чате</button>
   <div id="admin-tab-chats" class="admin-panel" style="display:none;">
     <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;" class="dash-grid">
       <div style="background:var(--chip-bg);padding:20px;border-radius:14px;">
@@ -110,12 +112,23 @@
 
   <!-- 6. Абьюз -->
   <div id="admin-tab-abuse" class="admin-panel" style="display:none;">
+        <div id="admin-abuse-msg-wrap" style="display:none; margin-top:18px;">
+      <label class="f-label">Сообщение для всех (показывается на сайте под баннером)</label>
+      <textarea id="admin-abuse-msg" rows="2" placeholder="Например: Скидка в честь открытия!"></textarea>
+      <button class="btn" style="margin-top:10px;" onclick="sendAbuseMessage()">Отправить сообщение</button>
+    </div>
     <h3>🔥 Режим «Абьюз»</h3>
-    <p class="speed-note">Скидка 35% на все товары, все скорости по цене обычной. Длится 1 час. Только для админа.</p>
+    <p class="speed-note">Скидка 35% на все товары, все скорости по цене обычной. Длится 4 часа. Только для админа.</p>
     <div id="admin-abuse-status" style="background:var(--chip-bg);padding:20px;border-radius:14px;margin:16px 0;">
       <p>Загрузка...</p>
     </div>
-    <button class="btn" id="admin-abuse-toggle" onclick="toggleAbuseMode()">Включить на 1 час</button>
+<button class="btn" id="admin-abuse-toggle" onclick="toggleAbuseMode()">Включить на 4 часа</button>
+    <div id="admin-abuse-msg-wrap" style="display:none; margin-top:18px;">
+
+  <label class="f-label">Сообщение для всех (показывается на сайте под баннером)</label>
+  <textarea id="admin-abuse-msg" rows="2" placeholder="Например: Скидка в честь открытия!"></textarea>
+  <button class="btn" style="margin-top:10px;" onclick="sendAbuseMessage()">Отправить сообщение</button>
+</div>
   </div>
 
   <!-- 7. Цены (ИСПРАВЛЕННОЕ ОПИСАНИЕ) -->
@@ -159,12 +172,16 @@
     <h3>Лог действий</h3>
     <div id="admin-log-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
   </div>
-
+  <!-- 11. Пользователи -->
+  <div id="admin-tab-users" class="admin-panel" style="display:none;">
+    <h3>Пользователи</h3>
+    <div id="admin-users-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
+  </div>
 </div>
 
 <footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

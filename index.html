@@ -236,18 +236,21 @@
     <div id="auth-reg" style="display:none;">
       <h3>Регистрация 🎉</h3>
       <p class="modal-sub">Ник выбирается один раз и <b>не меняется никогда</b>.</p>
-      <label class="f-label">Ник (уникальный, навсегда)</label><input type="text" id="reg-nick" placeholder="Например: PrinterMaster">
+      <label class="f-label">Ник</label><input type="text" id="reg-nick" placeholder="Например: PrinterMaster">
       <label class="f-label">Телефон</label><input type="tel" id="reg-phone" placeholder="+7 (961) 596-55-66" oninput="formatPhone(this)">
       <label class="f-label">Почта (Email)</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
+      <label class="f-label">День рождения (необязательно)</label>
+<input type="date" id="reg-birthday">
       <label class="f-label">Пароль (минимум 6 символов)</label><input type="password" id="reg-pass" placeholder="Придумай пароль">
       <label class="f-label">Повтори пароль</label><input type="password" id="reg-pass2" placeholder="Ещё раз">
       <div class="err" id="reg-err"></div>
       <div class="modal-actions"><button class="btn" onclick="doRegister()">Создать аккаунт</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
+      
     </div>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

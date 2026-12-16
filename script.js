@@ -83,7 +83,15 @@ let currentChatWorker = null;
 let modelViewsCache = {};
 
 // Абьюз-режим
-let ABUSE = { active: false, percent: 35, expiresAt: 0, timerId: null, particleTimer: null };
+let ABUSE = {
+  active: false,
+  percent: 35,
+  expiresAt: 0,
+  timerId: null,
+  particleTimer: null,
+  message: "",
+  msgTimer: null
+};
 
 // =====================================================================
 //  УТИЛИТЫ
@@ -298,18 +306,23 @@ function priceRowHTML(p) {
 }
 
 // =====================================================================
-//  АБЬЮЗ-РЕЖИМ (загрузка, баннер, частицы, таймер, переключение)
+//  АБЬЮЗ-РЕЖИМ
 // =====================================================================
+
 async function loadAbuseState() {
   const res = await sb.from("abuse_mode").select("*").eq("id", 1).single();
+
   if (res.error || !res.data) {
     ABUSE.active = false;
+    ABUSE.message = "";
     return;
   }
 
   const row = res.data;
   const now = Date.now();
   const exp = row.expires_at ? new Date(row.expires_at).getTime() : 0;
+
+  ABUSE.message = row.message || ""; // <-- новое: подтягиваем сообщение
 
   if (row.active && exp > now) {
     ABUSE.active = true;
@@ -333,14 +346,26 @@ function startAbuseBanner() {
     banner = document.createElement("div");
     banner.id = "abuse-banner";
     banner.className = "abuse-banner";
-    banner.innerHTML =
-      '<span>🔥 АБЬЮЗ: −' + ABUSE.percent + '% на всё! Все скорости по цене обычной</span>' +
-      '<span class="abuse-timer" id="abuse-timer">--:--</span>';
     document.body.appendChild(banner);
-  } else {
-    banner.style.display = "flex";
-    document.body.classList.add("abuse-active");
-    }
+  }
+
+  banner.style.display = "flex";
+
+  // <-- новое: пересобираем содержимое с блоком сообщения
+  banner.innerHTML =
+    '<div class="abuse-message" id="abuse-message"></div>' +
+    '<div class="abuse-row">' +
+      '<span>🔥 АБЬЮЗ: −' + ABUSE.percent + '% на всё! Все скорости по цене обычной</span>' +
+      '<span class="abuse-timer" id="abuse-timer">--:--</span>' +
+    '</div>';
+
+  const msgEl = document.getElementById("abuse-message");
+  if (msgEl) {
+    msgEl.textContent = ABUSE.message || "";
+    msgEl.style.display = ABUSE.message ? "block" : "none";
+  }
+
+  document.body.classList.add("abuse-active");
 
   if (ABUSE.timerId) clearInterval(ABUSE.timerId);
   updateAbuseTimer();
@@ -349,13 +374,22 @@ function startAbuseBanner() {
   if (ABUSE.particleTimer) clearInterval(ABUSE.particleTimer);
   ABUSE.particleTimer = setInterval(spawnAbuseParticle, 180);
   spawnAbuseParticle();
+
+  // <-- новое: опрос сообщения
+  if (ABUSE.msgTimer) clearInterval(ABUSE.msgTimer);
+  ABUSE.msgTimer = setInterval(refreshAbuseMessage, 5000);
 }
 
 function stopAbuseBanner() {
   const banner = document.getElementById("abuse-banner");
   if (banner) banner.style.display = "none";
+
   if (ABUSE.timerId) { clearInterval(ABUSE.timerId); ABUSE.timerId = null; }
   if (ABUSE.particleTimer) { clearInterval(ABUSE.particleTimer); ABUSE.particleTimer = null; }
+
+  // <-- новое: чистим интервал сообщения
+  if (ABUSE.msgTimer) { clearInterval(ABUSE.msgTimer); ABUSE.msgTimer = null; }
+
   document.body.classList.remove("abuse-active");
 }
 
@@ -381,9 +415,50 @@ function updateAbuseTimer() {
     el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
 
-  // Обновим счётчик в админке, если открыт
   if (document.getElementById("admin-abuse-status")) renderAbuseAdminStatus();
 }
+
+// <-- новое: опрос сообщения с сервера
+async function refreshAbuseMessage() {
+  const res = await sb.from("abuse_mode").select("message").eq("id", 1).single();
+  if (!res.data) return;
+
+  ABUSE.message = res.data.message || "";
+
+  const el = document.getElementById("abuse-message");
+  if (el) {
+    el.textContent = ABUSE.message;
+    el.style.display = ABUSE.message ? "block" : "none";
+  }
+}
+
+// <-- новое: отправка сообщения из админки
+window.sendAbuseMessage = async function() {
+  if (!CURRENT_USER || CURRENT_USER.user_metadata.nick !== ADMIN_NICK) {
+    alert("Только админ может отправлять сообщения.");
+    return;
+  }
+
+  const input = document.getElementById("admin-abuse-msg");
+  const text = input ? input.value.trim() : "";
+
+  const res = await sb.from("abuse_mode").update({ message: text }).eq("id", 1);
+  if (res.error) {
+    alert("Ошибка: " + res.error.message);
+    return;
+  }
+
+  ABUSE.message = text;
+
+  const el = document.getElementById("abuse-message");
+  if (el) {
+    el.textContent = text;
+    el.style.display = text ? "block" : "none";
+  }
+
+  logAction("abuse_msg", "Сообщение абьюза: " + (text || "(пусто)"));
+  alert("Сообщение отправлено!");
+};
 
 function spawnAbuseParticle() {
   if (!ABUSE.active) return;
@@ -412,13 +487,14 @@ async function toggleAbuseMode() {
     await sb.from("abuse_mode")
       .update({ active: false, expires_at: null })
       .eq("id", 1);
+
     ABUSE.active = false;
     stopAbuseBanner();
     logAction("abuse_off", "Абьюз выключен");
     alert("Абьюз выключен.");
   } else {
-    const exp = new Date(Date.now() + 60 * 60 * 1000).toISOString();
-    // Сначала пробуем update. Если строки нет — insert (upsert)
+const exp = new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString();
+
     const res = await sb.from("abuse_mode")
       .upsert({
         id: 1,
@@ -437,53 +513,11 @@ async function toggleAbuseMode() {
     ABUSE.active = true;
     ABUSE.percent = res.data.percent || 35;
     ABUSE.expiresAt = new Date(res.data.expires_at).getTime();
+    ABUSE.message = res.data.message || ""; // <-- новое: сообщение из БД
+
     startAbuseBanner();
-    logAction("abuse_on", "Абьюз включён на 1 час, −" + ABUSE.percent + "%");
-    alert("🔥 Абьюз включён на 1 час!");
-  }
-
-  if (document.getElementById("admin-abuse-status")) renderAbuseAdminStatus();
-  if (typeof renderCatalog === "function") renderCatalog();
-  if (typeof renderCart === "function") renderCart();
-}
-
-async function toggleAbuseMode() {
-  if (!CURRENT_USER || CURRENT_USER.user_metadata.nick !== ADMIN_NICK) {
-    alert("Только админ может управлять абьюз-режимом.");
-    return;
-  }
-
-  if (ABUSE.active) {
-    await sb.from("abuse_mode")
-      .update({ active: false, expires_at: null })
-      .eq("id", 1);
-    ABUSE.active = false;
-    stopAbuseBanner();
-    logAction("abuse_off", "Абьюз выключен");
-    alert("Абьюз выключен.");
-  } else {
-    const exp = new Date(Date.now() + 60 * 60 * 1000).toISOString();
-    const res = await sb.from("abuse_mode")
-      .upsert({
-        id: 1,
-        active: true,
-        expires_at: exp,
-        percent: 35
-      }, { onConflict: "id" })
-      .select()
-      .single();
-
-    if (res.error) {
-      alert("Ошибка при включении абьюза: " + res.error.message);
-      return;
-    }
-
-    ABUSE.active = true;
-    ABUSE.percent = res.data.percent || 35;
-    ABUSE.expiresAt = new Date(res.data.expires_at).getTime();
-    startAbuseBanner();
-    logAction("abuse_on", "Абьюз включён на 1 час, −" + ABUSE.percent + "%");
-    alert("🔥 Абьюз включён на 1 час!");
+    logAction("abuse_on", "Абьюз включён на 4 часа, −" + ABUSE.percent + "%");
+    alert("🔥 Абьюз включён на 4 часа!");
   }
 
   if (document.getElementById("admin-abuse-status")) renderAbuseAdminStatus();
@@ -511,6 +545,15 @@ function renderAbuseAdminStatus() {
     el.innerHTML =
       "<p>Режим выключен. При включении: скидка 35% на всё, все скорости = цена обычной. Длительность: 1 час.</p>";
     btn.textContent = "Включить на 1 час";
+  }
+
+  // <-- новое: показываем поле сообщения только при активном абьюзе
+  const wrap = document.getElementById("admin-abuse-msg-wrap");
+  if (wrap) wrap.style.display = ABUSE.active ? "block" : "none";
+
+  const msgInput = document.getElementById("admin-abuse-msg");
+  if (msgInput && ABUSE.active && document.activeElement !== msgInput) {
+    msgInput.value = ABUSE.message || "";
   }
 }
 // =====================================================================
@@ -1192,13 +1235,12 @@ function updateCart() {
   if (payBtn) payBtn.textContent = "Оплатить · " + fmt(total) + " ₽";
 }
 
-// =====================================================================
+// ====================================================================
 //  ОПЛАТА (с cost_total и abuse_applied)
 // =====================================================================
 async function payCart() {
   const fioEl = document.getElementById("f-fio");
   const phoneEl = document.getElementById("f-phone");
-
   const fio = fioEl ? fioEl.value.trim() : "";
   const phone = phoneEl ? phoneEl.value.trim() : "";
 
@@ -1206,20 +1248,7 @@ async function payCart() {
     alert("Заполни имя и номер телефона — иначе мы не сможем связаться!");
     return;
   }
-  // ---- Капча + согласие ----
-  const payQ = document.getElementById("pay-captcha-q");
-  const payA = document.getElementById("pay-captcha-a");
-  if (payQ && payA) {
-    if (!document.getElementById("pay-agree")?.checked) {
-      alert("Нужно согласиться с условиями заказа и оплаты.");
-      return;
-    }
-    if (payA.value.trim() !== payQ.dataset.answer) {
-      alert("❌ Неверный ответ на проверку. Попробуй ещё раз.");
-      refreshPayCaptcha();
-      return;
-    }
-  }
+
   const addressEl = document.getElementById("f-address");
   const commentEl = document.getElementById("f-comment");
 
@@ -1235,24 +1264,55 @@ async function payCart() {
     }
   }
 
+  // ---- Капча + согласие ----
+  const payQ = document.getElementById("pay-captcha-q");
+  const payA = document.getElementById("pay-captcha-a");
+  if (payQ && payA) {
+    if (!document.getElementById("pay-agree")?.checked) {
+      alert("Нужно согласиться с условиями заказа и оплаты.");
+      return;
+    }
+    if (payA.value.trim() !== payQ.dataset.answer) {
+      alert("❌ Неверный ответ на проверку. Попробуй ещё раз.");
+      if (typeof refreshPayCaptcha === "function") refreshPayCaptcha();
+      return;
+    }
+  }
+
   const sums = cartSums();
   const promo = activePromo();
   const disc = promo ? Math.round(sums.promoBase * promo.percent / 100) : 0;
+
+  // ---- Скидка 40% в день рождения ----
+  let birthdayDiscount = 0;
+  if (CURRENT_USER) {
+    const pRes = await sb.from("profiles")
+      .select("birthday")
+      .eq("user_id", CURRENT_USER.id)
+      .single();
+
+    if (pRes.data && pRes.data.birthday) {
+      const b = new Date(pRes.data.birthday);
+      const now = new Date();
+      if (b.getDate() === now.getDate() && b.getMonth() === now.getMonth()) {
+        birthdayDiscount = Math.round(sums.subtotal * 0.4);
+      }
+    }
+  }
 
   const courierFinal = isCourier
     ? (secondApplied ? Math.round(COURIER_PRICE * (1 - SECOND_PERCENT / 100)) : COURIER_PRICE)
     : 0;
 
-  const total = sums.subtotal - disc + courierFinal + tipAmount;
+  const total = Math.max(0, sums.subtotal - disc - birthdayDiscount + courierFinal + tipAmount);
   const user = CURRENT_USER;
   const nick = user ? user.user_metadata.nick : null;
 
-  // ---- Проверяем, не использован ли промокод из БД уже кем-то ----
+  // ---- Промокод из БД (gift): атомарная проверка used ----
   let dbPromoUsed = false;
   if (promo) {
     const arrPromo = PROMOCODES.find(p => p.code.toLowerCase() === promo.code.toLowerCase());
     if (!arrPromo) {
-      // Это промокод из БД (gift). Проверим и пометим used.
       const upd = await sb.from("promocodes")
         .update({
           used: true,
@@ -1277,7 +1337,6 @@ async function payCart() {
     }
   }
 
-  // ---- Формируем заказ ----
   const orderData = {
     client_nick: nick || "Гость",
     client_phone: phone,
@@ -1294,7 +1353,7 @@ async function payCart() {
     }),
     subtotal: sums.subtotal,
     promoCode: promo ? promo.code : null,
-    promoDisc: disc,
+    promoDisc: disc + birthdayDiscount,
     secondApplied: secondApplied,
     pickup: pickup,
     courierFinal: courierFinal,
@@ -1308,7 +1367,8 @@ async function payCart() {
     pickup_type: isCourier ? "courier" : "pickup",
     status: "pending",
     cost_total: sums.costTotal,
-    abuse_applied: ABUSE.active
+    abuse_applied: ABUSE.active,
+    birthday_disc: birthdayDiscount
   };
 
   const res = await sb.from("orders").insert([orderData]).select().single();
@@ -1321,12 +1381,17 @@ async function payCart() {
   orderData.id = res.data.id;
   localStorage.setItem("last_order", JSON.stringify(orderData));
 
-  // Помечаем обычный (не-БД) промокод как использованный
   if (promo && !dbPromoUsed) {
     markPromoUsedLocal(promo.code);
   }
 
   logAction("order_created", "Заказ №" + res.data.id.slice(0, 6) + " на " + total + " ₽");
+
+  // ---- Уведомление в чат ----
+  await sb.from("chat_messages").insert([{
+    nick: "🤖 Система",
+    text: "Новый заказ №" + res.data.id.slice(0, 6) + " на сумму " + total + " ₽ от " + (nick || "Гость")
+  }]);
 
   cart = [];
   saveCart();
@@ -1338,6 +1403,7 @@ async function payCart() {
 
   window.location.href = "checkout.html";
 }
+
 
 // === КОНЕЦ ЧАСТИ 3/5 ===
 // =====================================================================
@@ -1429,11 +1495,16 @@ async function doRegister() {
     return;
   }
 
-  if (res.data.user) {
+      if (res.data.user) {
+    const birthdayEl = document.getElementById("reg-birthday");
+    const birthday = (birthdayEl && birthdayEl.value) ? birthdayEl.value : null;
+
     await sb.from("profiles").insert([{
       user_id: res.data.user.id,
       nick: nick,
-      role: "client"
+      role: "client",
+      email: email,
+      birthday: birthday
     }]);
 
     const loginRes = await sb.auth.signInWithPassword({
@@ -1777,6 +1848,10 @@ function setStars(n) {
 }
 
 async function submitReview() {
+  if (await isCurrentUserMuted()) {
+  alert("Вы заглушены (мут). Подождите или обратитесь к админу.");
+  return;
+}
   if (!CURRENT_USER) { alert("Войди в аккаунт, чтобы оставить отзыв!"); return; }
   const textEl = document.getElementById("r-text");
   if (!textEl) return;
@@ -2016,11 +2091,67 @@ window.showAdminTab = function(tab, btnEl) {
   ids.forEach(id => {
     const el = document.getElementById("admin-tab-" + id);
     if (el) el.style.display = (id === tab) ? "block" : "none";
+    if (tab === "users") renderAdminUsers();
   });
 
   document.querySelectorAll("#admin-tabs .admin-tab").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
+async function renderAdminUsers() {
+  const list = document.getElementById("admin-users-list");
+  if (!list) return;
 
+  const res = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+  if (!res.data) { list.innerHTML = "<p>Нет пользователей.</p>"; return; }
+
+  list.innerHTML = "";
+  for (const p of res.data) {
+    const ord = await sb.from("orders").select("id").eq("userNick", p.nick);
+    const orderCount = ord.data ? ord.data.length : 0;
+
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.style.flexDirection = "column";
+    div.style.alignItems = "stretch";
+    div.style.gap = "8px";
+
+    const isMuted = p.muted_until && new Date(p.muted_until).getTime() > Date.now();
+
+    div.innerHTML =
+      '<div style="display:flex;gap:12px;align-items:center;">' +
+        (p.avatar_url ? '<img src="' + p.avatar_url + '" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">' : '👤') +
+        '<div>' +
+          '<b>' + p.nick + '</b> ' + (p.job ? '· ' + p.job : '') +
+          (p.banned ? ' <span style="color:#ef5350;">[БАН]</span>' : '') +
+          (isMuted ? ' <span style="color:#ff9800;">[МУТ до ' + new Date(p.muted_until).toLocaleTimeString("ru-RU", {hour:"2-digit",minute:"2-digit"}) + ']</span>' : '') +
+          '<br><small style="color:var(--text-sec);">' + (p.email || "—") + ' · заказов: ' + orderCount + ' · ДР: ' + (p.birthday || "—") + '</small>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">' +
+        '<button class="btn" style="padding:4px 10px;font-size:.8rem;" onclick="adminToggleBan(\'' + p.id + '\', ' + !p.banned + ')">' + (p.banned ? 'Разбанить' : 'Забанить') + '</button>' +
+        '<button class="btn" style="padding:4px 10px;font-size:.8rem;background:#ff9800;" onclick="adminMuteUser(\'' + p.id + '\')">Мут 1 час</button>' +
+        '<button class="btn" style="padding:4px 10px;font-size:.8rem;background:#777;" onclick="adminUnmuteUser(\'' + p.id + '\')">Снять мут</button>' +
+      '</div>';
+    list.appendChild(div);
+  }
+}
+
+window.adminToggleBan = async function(profileId, banned) {
+  const reason = banned ? prompt("Причина бана (видна пользователю):", "Нарушение правил") || "" : "";
+  await sb.from("profiles").update({ banned: banned, ban_reason: reason }).eq("id", profileId);
+  logAction("ban", (banned ? "Забанен: " : "Разбанен: ") + profileId.slice(0,6));
+  renderAdminUsers();
+};
+
+window.adminMuteUser = async function(profileId) {
+  const until = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  await sb.from("profiles").update({ muted_until: until, mute_reason: "Спам / нарушение" }).eq("id", profileId);
+  renderAdminUsers();
+};
+
+window.adminUnmuteUser = async function(profileId) {
+  await sb.from("profiles").update({ muted_until: null, mute_reason: null }).eq("id", profileId);
+  renderAdminUsers();
+};
   if (tab === "dashboard") renderAdminDashboard();
   if (tab === "orders") renderAdminOrders();
   if (tab === "workers") renderAdminWorkers();
@@ -2546,6 +2677,9 @@ async function incrementView(title) {
 // =====================================================================
 //  ОБЩИЙ ЧАТ
 // =====================================================================
+// =====================================================================
+//  ОБЩИЙ ЧАТ
+// =====================================================================
 async function renderChatLive() {
   const box = document.getElementById("chat-messages");
   if (!box) return;
@@ -2570,7 +2704,10 @@ async function renderChatLive() {
   const defaultColors = ["#ff9800", "#4caf50", "#9c27b0", "#03a9f4", "#e91e63", "#607d8b"];
   const isAdmin = CURRENT_USER && CURRENT_USER.user_metadata.nick === ADMIN_NICK;
 
-  res.data.forEach(m => {
+  res.data.forEach(function(m) {
+    const isMine = CURRENT_USER && m.nick === CURRENT_USER.user_metadata.nick;
+    const canEdit = isMine && !m.deleted;
+
     const div = document.createElement("div");
     div.style.display = "flex";
     div.style.gap = "10px";
@@ -2581,45 +2718,68 @@ async function renderChatLive() {
     });
 
     let avatarHtml = "";
-
     if (m.avatar_url) {
       avatarHtml = '<img src="' + m.avatar_url + '" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;">';
     } else {
       const initials = (m.nick || "?").slice(0, 1).toUpperCase();
       let color = defaultColors[hashStr(m.nick || "x") % defaultColors.length];
-
       if (m.nick && m.nick.startsWith("Гость")) {
         const g = getGuestInfo();
-        color = (m.nick === g.nick)
-          ? g.color
-          : defaultColors[hashStr(m.nick) % defaultColors.length];
+        color = (m.nick === g.nick) ? g.color : defaultColors[hashStr(m.nick) % defaultColors.length];
       }
-
       avatarHtml = '<div style="width:36px;height:36px;border-radius:50%;background:' + color +
         ';display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;flex-shrink:0;">' +
         initials + '</div>';
     }
 
-    const delBtn = isAdmin
-      ? '<button onclick="deleteChatMsg(\'' + m.id + '\')" style="background:none;border:none;color:#ef5350;cursor:pointer;font-weight:bold;margin-left:5px;">✕</button>'
-      : "";
+    let actions = "";
+    if (canEdit) {
+      actions += '<button onclick="editChatMsg(\'' + m.id + '\')" style="background:none;border:none;color:#ff9800;cursor:pointer;margin-left:5px;" title="Редактировать">✏</button>';
+      actions += '<button onclick="deleteChatMsg(\'' + m.id + '\')" style="background:none;border:none;color:#ef5350;cursor:pointer;font-weight:bold;margin-left:5px;" title="Удалить">✕</button>';
+    } else if (isAdmin && !m.deleted) {
+      actions += '<button onclick="deleteChatMsg(\'' + m.id + '\')" style="background:none;border:none;color:#ef5350;cursor:pointer;font-weight:bold;margin-left:5px;" title="Удалить">✕</button>';
+    }
+
+    let badge = "";
+    if (m.nick === ADMIN_NICK) {
+      badge = ' <span style="background:#ff9800;color:#000;font-size:.7rem;padding:1px 4px;border-radius:4px;">ADMIN</span>';
+    }
+
+    let content = "";
+    if (m.deleted) {
+      content = '<div style="background:var(--chip-bg);border-radius:10px;padding:8px 12px;margin-top:4px;font-style:italic;color:var(--text-sec);">Сообщение удалено</div>';
+    } else {
+      if (m.text) {
+        content += '<div style="background:var(--chip-bg);border-radius:10px;padding:8px 12px;margin-top:4px;max-width:520px;word-break:break-word;">' +
+          escapeHTML(m.text) +
+          (m.edited ? ' <span style="font-size:.75rem;color:var(--text-sec);">(изменено)</span>' : '') +
+          '</div>';
+      }
+      if (m.image_url) {
+        content += '<img src="' + m.image_url + '" style="max-width:300px;border-radius:10px;margin-top:4px;display:block;">';
+      }
+      if (m.audio_url) {
+        content += '<audio controls src="' + m.audio_url + '" style="margin-top:4px;max-width:300px;"></audio>';
+      }
+    }
+
+    const nickHtml = (typeof openUserProfile === "function")
+      ? '<b style="color:var(--accent-dark);cursor:pointer;" onclick="openUserProfile(\'' + String(m.nick || "").replace(/'/g, "\\'") + '\')">' + (m.nick || "Гость") + '</b>'
+      : '<b style="color:var(--accent-dark);">' + (m.nick || "Гость") + '</b>';
 
     div.innerHTML =
       avatarHtml +
       '<div>' +
         '<div style="font-size:.85rem;color:var(--text-sec);">' +
-          '<b style="color:var(--accent-dark);">' + (m.nick || "Гость") + '</b> · ' + time + delBtn +
+          nickHtml + badge + ' · ' + time + actions +
         '</div>' +
-        '<div style="background:var(--chip-bg);border-radius:10px;padding:8px 12px;margin-top:4px;max-width:520px;word-break:break-word;">' +
-          escapeHTML(m.text || "") +
-        '</div>' +
+        content +
       '</div>';
 
     box.appendChild(div);
   });
 
   box.scrollTop = box.scrollHeight;
-
   localStorage.setItem("last_chat_read", Date.now());
   hideBadge("nav-link-chat");
 }
@@ -2631,8 +2791,28 @@ async function sendChatMessage() {
   const text = input.value.trim();
   if (!text) return;
 
-  let nick, avatar;
+  if (typeof isCurrentUserMuted === "function" && await isCurrentUserMuted()) {
+    alert("Вы заглушены (мут). Подождите или обратитесь к админу.");
+    return;
+  }
 
+  // антиспам: 5 одинаковых сообщений подряд
+  if (CURRENT_USER) {
+    const recent = await sb.from("chat_messages")
+      .select("text")
+      .eq("nick", CURRENT_USER.user_metadata.nick)
+      .order("created_at", { ascending: false })
+      .limit(5);
+
+    if (recent.data && recent.data.length === 5 && recent.data.every(function(r) { return r.text === text; })) {
+      const until = new Date(Date.now() + 20 * 60 * 1000).toISOString();
+      await sb.from("profiles").update({ muted_until: until, mute_reason: "Спам" }).eq("user_id", CURRENT_USER.id);
+      alert("Вы заглушены на 20 минут за спам.");
+      return;
+    }
+  }
+
+  let nick, avatar;
   if (CURRENT_USER) {
     nick = CURRENT_USER.user_metadata.nick;
     avatar = CURRENT_USER.user_metadata.avatar_url || null;
@@ -2669,11 +2849,124 @@ function attachChatEnter() {
   });
 }
 
-async function deleteChatMsg(id) {
+window.editChatMsg = async function(id) {
+  const res = await sb.from("chat_messages").select("text, nick").eq("id", id).single();
+  if (!res.data) return;
+  if (!CURRENT_USER || res.data.nick !== CURRENT_USER.user_metadata.nick) {
+    alert("Только автор может редактировать.");
+    return;
+  }
+
+  const newText = prompt("Новый текст:", res.data.text || "");
+  if (newText === null) return;
+
+  await sb.from("chat_messages").update({ text: newText.trim(), edited: true }).eq("id", id);
+  await renderChatLive();
+};
+
+window.deleteChatMsg = async function(id) {
   if (!confirm("Удалить это сообщение?")) return;
-  await sb.from("chat_messages").delete().eq("id", id);
-  renderChatLive();
+  await sb.from("chat_messages").update({ deleted: true }).eq("id", id);
+  await renderChatLive();
+};
+
+async function sendChatImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  if (typeof isCurrentUserMuted === "function" && await isCurrentUserMuted()) {
+    alert("Вы заглушены.");
+    input.value = "";
+    return;
+  }
+
+  const fileName = "chat_" + Date.now() + "." + file.name.split(".").pop();
+  const up = await sb.storage.from("chat-files").upload(fileName, file);
+  if (up.error) { alert("Ошибка загрузки: " + up.error.message); return; }
+
+  const url = sb.storage.from("chat-files").getPublicUrl(fileName).data.publicUrl;
+  const nick = CURRENT_USER ? CURRENT_USER.user_metadata.nick : getGuestInfo().nick;
+  const avatar = CURRENT_USER ? (CURRENT_USER.user_metadata.avatar_url || null) : null;
+
+  await sb.from("chat_messages").insert([{ nick: nick, text: "", image_url: url, avatar_url: avatar }]);
+  input.value = "";
+  await renderChatLive();
 }
+
+let voiceRecorder = null, voiceChunks = [], isRecording = false;
+
+async function toggleVoiceRecord() {
+  if (isRecording) {
+    voiceRecorder.stop();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("Микрофон недоступен");
+    return;
+  }
+
+  if (typeof isCurrentUserMuted === "function" && await isCurrentUserMuted()) {
+    alert("Вы заглушены.");
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    voiceRecorder = new MediaRecorder(stream);
+    voiceChunks = [];
+
+    voiceRecorder.ondataavailable = function(e) { voiceChunks.push(e.data); };
+
+    voiceRecorder.onstop = async function() {
+      isRecording = false;
+      const btn = document.getElementById("chat-voice-btn");
+      if (btn) btn.textContent = "🎤";
+      stream.getTracks().forEach(function(t) { t.stop(); });
+
+      const blob = new Blob(voiceChunks, { type: "audio/webm" });
+      const fileName = "voice_" + Date.now() + ".webm";
+      const up = await sb.storage.from("chat-files").upload(fileName, blob);
+      if (up.error) { alert("Ошибка: " + up.error.message); return; }
+
+      const url = sb.storage.from("chat-files").getPublicUrl(fileName).data.publicUrl;
+      const nick = CURRENT_USER ? CURRENT_USER.user_metadata.nick : getGuestInfo().nick;
+      const avatar = CURRENT_USER ? (CURRENT_USER.user_metadata.avatar_url || null) : null;
+
+      await sb.from("chat_messages").insert([{ nick: nick, text: "", audio_url: url, avatar_url: avatar }]);
+      await renderChatLive();
+    };
+
+    voiceRecorder.start();
+    isRecording = true;
+    const btn = document.getElementById("chat-voice-btn");
+    if (btn) btn.textContent = "⏹";
+  } catch (e) {
+    alert("Не удалось начать запись: " + e.message);
+  }
+}
+
+async function loadPinnedMessage() {
+  const el = document.getElementById("chat-pinned");
+  if (!el) return;
+
+  const res = await sb.from("pinned_messages").select("*").order("created_at", { ascending: false }).limit(1);
+
+  if (res.data && res.data.length > 0) {
+    el.style.display = "block";
+    el.innerHTML = '📌 <b>Закреплено:</b> ' + escapeHTML(res.data[0].text) +
+      (CURRENT_USER && CURRENT_USER.user_metadata.nick === ADMIN_NICK
+        ? ' <button onclick="deletePinned(\'' + res.data[0].id + '\')" style="background:none;border:none;color:#ef5350;cursor:pointer;">✕</button>'
+        : '');
+  } else {
+    el.style.display = "none";
+  }
+}
+
+window.deletePinned = async function(id) {
+  await sb.from("pinned_messages").delete().eq("id", id);
+  loadPinnedMessage();
+};
 
 // =====================================================================
 //  CHECKOUT (страница чека)
@@ -2922,6 +3215,18 @@ function setupScrollBar() {
 //  ИНИЦИАЛИЗАЦИЯ
 // =====================================================================
 async function init() {
+  if (CURRENT_USER) {
+  const pRes = await sb.from("profiles").select("banned,ban_reason").eq("user_id", CURRENT_USER.id).single();
+  if (pRes.data && pRes.data.banned) {
+    document.body.innerHTML =
+      '<div style="padding:60px;text-align:center;font-family:Arial;">' +
+        '<h1>🚫 Доступ ограничен</h1>' +
+        '<p style="color:#666;margin-top:12px;">' + (pRes.data.ban_reason || "Вы забанены.") + '</p>' +
+        '<p style="margin-top:12px;">Вопросы: <a href="tel:+79615965566">+7 961 596 55 66</a></p>' +
+      '</div>';
+    return;
+  }
+}
   // --- Создаём модалку входа, если её нет на странице ---
   if (!document.getElementById("auth-modal")) {
     const modalHtml = `
@@ -2999,6 +3304,18 @@ async function init() {
   if (sessionRes.data.session) {
     CURRENT_USER = sessionRes.data.session.user;
   }
+    if (CURRENT_USER) {
+    const pRes = await sb.from("profiles").select("banned,ban_reason").eq("user_id", CURRENT_USER.id).single();
+    if (pRes.data && pRes.data.banned) {
+      document.body.innerHTML =
+        '<div style="padding:60px;text-align:center;font-family:Arial;">' +
+          '<h1>🚫 Доступ ограничен</h1>' +
+          '<p style="color:#666;margin-top:12px;">' + (pRes.data.ban_reason || "Вы забанены.") + '</p>' +
+          '<p style="margin-top:12px;">Вопросы: <a href="tel:+79615965566">+7 961 596 55 66</a></p>' +
+        '</div>';
+      return;
+    }
+  }
 
   // --- Подтягиваем абьюз и просмотры ДО рендера каталога ---
   await loadAbuseState();
@@ -3034,6 +3351,8 @@ async function init() {
         }
         checkNotifications();
         renderChatLive();
+        let badge = "";
+if (m.nick === ADMIN_NICK) badge = ' <span style="background:#ff9800;color:#000;font-size:.7rem;padding:1px 4px;border-radius:4px;">ADMIN</span>';
       })
       .subscribe();
   }
@@ -3140,4 +3459,113 @@ function refreshPayCaptcha() {
   const payA = document.getElementById("pay-captcha-a");
   if (payA) payA.value = "";
 }
+function disableAutocomplete() {
+  document.querySelectorAll("input, textarea").forEach(el => {
+    el.setAttribute("autocomplete", "new-password");
+    el.setAttribute("autocorrect", "off");
+    el.setAttribute("autocapitalize", "off");
+    el.setAttribute("spellcheck", "false");
+  });
+  document.querySelectorAll("form").forEach(f => {
+    f.setAttribute("autocomplete", "off");
+  });
+}
+
+async function isCurrentUserMuted() {
+  if (!CURRENT_USER) return false;
+  const res = await sb.from("profiles").select("muted_until").eq("user_id", CURRENT_USER.id).single();
+  if (!res.data || !res.data.muted_until) return false;
+  return new Date(res.data.muted_until).getTime() > Date.now();
+}
+// --- Отправка фото ---
+async function sendChatImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (await isCurrentUserMuted()) { alert("Вы заглушены."); input.value=""; return; }
+
+  const fileName = "chat_" + Date.now() + "." + file.name.split(".").pop();
+  const up = await sb.storage.from("chat-files").upload(fileName, file);
+  if (up.error) { alert("Ошибка загрузки: " + up.error.message); return; }
+
+  const url = sb.storage.from("chat-files").getPublicUrl(fileName).data.publicUrl;
+  const nick = CURRENT_USER ? CURRENT_USER.user_metadata.nick : getGuestInfo().nick;
+  const avatar = CURRENT_USER ? (CURRENT_USER.user_metadata.avatar_url || null) : null;
+
+  await sb.from("chat_messages").insert([{ nick, text: "", image_url: url, avatar_url: avatar }]);
+  input.value = "";
+  await renderChatLive();
+}
+window.editChatMsg = async function(id) {
+  const res = await sb.from("chat_messages").select("text, nick").eq("id", id).single();
+  if (!res.data) return;
+  if (!CURRENT_USER || res.data.nick !== CURRENT_USER.user_metadata.nick) { alert("Только автор может редактировать."); return; }
+
+  const newText = prompt("Новый текст:", res.data.text || "");
+  if (newText === null) return;
+  await sb.from("chat_messages").update({ text: newText.trim(), edited: true }).eq("id", id);
+  await renderChatLive();
+};
+
+window.deleteChatMsg = async function(id) {
+  if (!confirm("Удалить это сообщение?")) return;
+  await sb.from("chat_messages").update({ deleted: true }).eq("id", id);
+  await renderChatLive();
+};
+async function loadPinnedMessage() {
+  const el = document.getElementById("chat-pinned");
+  if (!el) return;
+  const res = await sb.from("pinned_messages").select("*").order("created_at", { ascending: false }).limit(1);
+  if (res.data && res.data.length > 0) {
+    el.style.display = "block";
+    el.innerHTML = '📌 <b>Закреплено:</b> ' + escapeHTML(res.data[0].text) +
+      (CURRENT_USER && CURRENT_USER.user_metadata.nick === ADMIN_NICK
+        ? ' <button onclick="deletePinned(\'' + res.data[0].id + '\')" style="background:none;border:none;color:#ef5350;cursor:pointer;">✕</button>'
+        : '');
+  } else {
+    el.style.display = "none";
+  }
+}
+window.deletePinned = async function(id) {
+  await sb.from("pinned_messages").delete().eq("id", id);
+  loadPinnedMessage();
+};
+window.promptPin = async function() {
+  const text = prompt("Текст закреплённого сообщения:");
+  if (!text) return;
+  await sb.from("pinned_messages").insert([{ text: text }]);
+  alert("Закреплено!");
+};
+window.openUserProfile = async function(nick) {
+  if (!nick) return;
+  const pRes = await sb.from("profiles").select("*").eq("nick", nick).single();
+  const ordRes = await sb.from("orders").select("id").eq("userNick", nick);
+  const revRes = await sb.from("reviews").select("stars").eq("nick", nick);
+
+  const orderCount = ordRes.data ? ordRes.data.length : 0;
+  const avgStars = revRes.data && revRes.data.length ? (revRes.data.reduce((s,r)=>s+(r.stars||0),0) / revRes.data.length).toFixed(1) : "—";
+
+  let modal = document.getElementById("user-profile-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "user-profile-modal";
+    modal.className = "modal";
+    modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+    modal.innerHTML = '<div class="modal-box" id="user-profile-box"></div>';
+    document.body.appendChild(modal);
+  }
+  const box = document.getElementById("user-profile-box");
+  box.innerHTML =
+    '<h3>' + nick + '</h3>' +
+    '<p class="modal-sub">' + (pRes.data?.job ? 'Роль: ' + pRes.data.job : 'Покупатель') + '</p>' +
+    '<div style="line-height:1.8;">' +
+      '<b>Заказов:</b> ' + orderCount + '<br>' +
+      '<b>Средний рейтинг отзывов:</b> ' + avgStars + ' ★<br>' +
+      '<b>Дата регистрации:</b> ' + (pRes.data?.created_at ? new Date(pRes.data.created_at).toLocaleDateString("ru-RU") : "—") +
+    '</div>' +
+    '<div class="modal-actions" style="margin-top:16px;">' +
+      '<button class="btn btn-secondary" onclick="document.getElementById(\'user-profile-modal\').classList.remove(\'open\')">Закрыть</button>' +
+    '</div>';
+  modal.classList.add("open");
+};
+disableAutocomplete();
 document.addEventListener("DOMContentLoaded", init);

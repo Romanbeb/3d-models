@@ -1051,3 +1051,135 @@ footer a{color:var(--accent-dark);font-weight:bold}
 /* чтобы кнопки "позвонить" и "наверх" не наезжали на баннер */
 body.abuse-active .call-fab{ bottom:64px; }
 body.abuse-active #to-top{ bottom:64px; }
+/* === АБЬЮЗ: сообщение над таймером === */
+.abuse-banner{
+  flex-direction: column;
+  gap: 4px;
+}
+.abuse-banner .abuse-row{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.abuse-message{
+  display: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #1a1a2e;
+  text-align: center;
+  padding: 2px 8px;
+  background: rgba(255,255,255,.35);
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .chat-layout { grid-template-columns: 1fr !important; gap: 15px !important; }
+  .chat-side { position: static !important; }
+  .chat-window { height: 60vh !important; min-height: 400px; }
+}
+@media (max-width: 600px) {
+  .chat-window { height: 420px !important; }
+  .chat-head { font-size: .92rem; padding: 10px 12px; }
+  .chat-messages { padding: 12px; }
+  .chat-input-area { flex-direction: column; }
+  .chat-input-area input { width: 100%; }
+  .chat-input-area .btn { width: 100%; }
+}
+/* === АБЬЮЗ: сообщение над таймером === */
+.abuse-banner{
+  flex-direction: column;
+  gap: 4px;
+}
+.abuse-banner .abuse-row{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.abuse-message{
+  display: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #1a1a2e;
+  text-align: center;
+  padding: 2px 8px;
+  background: rgba(255,255,255,.35);
+  border-radius: 10px;
+}
+/* Фото и аудио в чате */
+.chat-messages img { max-width: 100%; border-radius: 10px; }
+.chat-messages audio { max-width: 100%; }
+
+/* Кнопки в админке «Пользователи» */
+#admin-users-list .cart-item { align-items: flex-start; }
+
+/* Адаптация чата (повторно, если потерялась) */
+@media (max-width: 760px) {
+  .chat-layout { grid-template-columns: 1fr !important; gap: 15px !important; }
+  .chat-side { position: static !important; }
+  .chat-window { height: 60vh !important; min-height: 400px; }
+}
+@media (max-width: 600px) {
+  .chat-window { height: 420px !important; }
+  .chat-input-area { flex-direction: column; }
+  .chat-input-area input, .chat-input-area .btn { width: 100%; }
+}
+/* === ЧАТ НА ТЕЛЕФОНЕ: компактный инпут-бар === */
+@media (max-width: 600px) {
+  .chat-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .chat-side { position: static !important; }
+
+  .chat-window {
+    height: calc(100vh - 190px) !important;
+    min-height: 460px;
+  }
+  .chat-messages {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  /* один ряд: фото | голос | input | отправить */
+  .chat-input-area {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+  }
+  .chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: .95rem;
+    margin: 0;
+  }
+
+  /* кнопки вложения (📷 и 🎤) — компактные иконки */
+  .chat-input-area label.btn,
+  .chat-input-area button.btn {
+    width: auto !important;
+    padding: 9px 11px !important;
+    font-size: 1.1rem !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    line-height: 1;
+    border-radius: 10px;
+  }
+
+  /* кнопка "Отправить" → стрелка ➤ */
+  .chat-input-area button[onclick="sendChatMessage()"] {
+    font-size: 0 !important;
+    padding: 9px 12px !important;
+    flex-shrink: 0;
+  }
+  .chat-input-area button[onclick="sendChatMessage()"]::after {
+    content: "➤";
+    font-size: 1.15rem;
+    display: inline-block;
+  }
+}
