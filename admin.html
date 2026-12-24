@@ -179,6 +179,22 @@
     <!-- 12. Розыгрыши -->
 <div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
   <h3>🎁 Розыгрыши</h3>
+  <p class="speed-note">Создавай розыгрыши и выбирай победителя.</p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+    <input type="text" id="gv-title" placeholder="Название" style="min-width:200px;margin:0;">
+    <input type="text" id="gv-prize" placeholder="Приз" style="min-width:180px;margin:0;">
+    <input type="text" id="gv-desc" placeholder="Описание" style="min-width:200px;margin:0;">
+    <input type="text" id="gv-img" placeholder="URL картинки" style="min-width:200px;margin:0;">
+    <input type="datetime-local" id="gv-ends" style="margin:0;">
+    <button class="btn" onclick="createGiveaway()">Создать</button>
+  </div>
+
+  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+</div>
+    <!-- 12. Розыгрыши -->
+<div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
+  <h3>🎁 Розыгрыши</h3>
   <p class="speed-note">Создавай розыгрыши, следи за участниками и выбирай победителя.</p>
 
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
@@ -213,6 +229,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js?v=5"></script>
+<script src="giveaways.js?v=1"></script>
 <script src="giveaways.js?v=1"></script>
 </body>
 </html>
