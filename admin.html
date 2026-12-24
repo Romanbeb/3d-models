@@ -12,6 +12,7 @@
   <div class="menu">
     <span class="logo">🖨 3D МОДЕЛИ</span>
     <nav>
+      <a href="giveaways.html">🎁 Розыгрыши</a>
       <a href="index.html">Главная</a>
       <a href="index.html#catalog">Каталог</a>
       <a href="jobs.html">Работа</a>
@@ -37,6 +38,7 @@
   <p class="speed-note" style="margin:0 0 20px;">Управление магазином 3D МОДЕЛИ.</p>
 
   <div id="admin-tabs" class="admin-tabs">
+    <button class="admin-tab" data-tab="giveaways" onclick="showAdminTab('giveaways', this)">🎁 Розыгрыши</button>
     <button class="admin-tab active" data-tab="dashboard" onclick="showAdminTab('dashboard', this)">📊 Дашборд</button>
     <button class="admin-tab" data-tab="orders" onclick="showAdminTab('orders', this)">📋 Заказы <span id="admin-orders-badge" class="nav-badge" style="display:none;">!</span></button>
     <button class="admin-tab" data-tab="workers" onclick="showAdminTab('workers', this)">👥 Работники</button>
@@ -174,14 +176,43 @@
   </div>
   <!-- 11. Пользователи -->
   <div id="admin-tab-users" class="admin-panel" style="display:none;">
+    <!-- 12. Розыгрыши -->
+<div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
+  <h3>🎁 Розыгрыши</h3>
+  <p class="speed-note">Создавай розыгрыши, следи за участниками и выбирай победителя.</p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+    <input type="text" id="gv-title" placeholder="Название (например: Новогодний розыгрыш)" style="min-width:220px;margin:0;">
+    <input type="text" id="gv-prize" placeholder="Приз (например: Драконье яйцо)" style="min-width:200px;margin:0;">
+    <input type="text" id="gv-desc" placeholder="Описание (необязательно)" style="min-width:240px;margin:0;">
+    <input type="text" id="gv-img" placeholder="URL картинки (необязательно)" style="min-width:240px;margin:0;">
+    <input type="datetime-local" id="gv-ends" style="margin:0;">
+    <button class="btn" onclick="createGiveaway()">Создать розыгрыш</button>
+  </div>
+
+  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+</div>
     <h3>Пользователи</h3>
     <div id="admin-users-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
   </div>
+  <div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
+  <h3>Розыгрыши</h3>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;">
+    <input type="text" id="gv-title" placeholder="Название" style="min-width:180px;margin:0;">
+    <input type="text" id="gv-prize" placeholder="Приз" style="min-width:180px;margin:0;">
+    <input type="text" id="gv-desc" placeholder="Описание" style="min-width:220px;margin:0;">
+    <input type="text" id="gv-img" placeholder="URL картинки (необяз.)" style="min-width:220px;margin:0;">
+    <input type="datetime-local" id="gv-ends" style="margin:0;">
+    <button class="btn" onclick="createGiveaway()">Создать</button>
+  </div>
+  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
+</div>
 </div>
 
 <footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js?v=5"></script>
+<script src="giveaways.js?v=1"></script>
 </body>
 </html>
