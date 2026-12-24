@@ -2794,6 +2794,7 @@ async function renderChatLive() {
   hideBadge("nav-link-chat");
 }
 
+
 async function sendChatMessage() {
   const input = document.getElementById("chat-input");
   if (!input) return;
@@ -2806,7 +2807,6 @@ async function sendChatMessage() {
     return;
   }
 
-  // антиспам: 5 одинаковых сообщений подряд
   if (CURRENT_USER) {
     const recent = await sb.from("chat_messages")
       .select("text")
@@ -2846,7 +2846,6 @@ async function sendChatMessage() {
   input.value = "";
   await renderChatLive();
 }
-
 function attachChatEnter() {
   const input = document.getElementById("chat-input");
   if (!input) return;
@@ -3360,7 +3359,7 @@ async function init() {
     await renderJobsPage();
   }
 
-  // --- Чат ---
+   // --- Чат ---
   if (document.getElementById("chat-messages")) {
     await renderChatLive();
     chatChannel = sb.channel("chat-live")
@@ -3370,8 +3369,6 @@ async function init() {
         }
         checkNotifications();
         renderChatLive();
-        let badge = "";
-if (m.nick === ADMIN_NICK) badge = ' <span style="background:#ff9800;color:#000;font-size:.7rem;padding:1px 4px;border-radius:4px;">ADMIN</span>';
       })
       .subscribe();
   }
