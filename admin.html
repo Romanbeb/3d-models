@@ -12,12 +12,12 @@
   <div class="menu">
     <span class="logo">🖨 3D МОДЕЛИ</span>
     <nav>
-      <a href="giveaways.html">🎁 Розыгрыши</a>
       <a href="index.html">Главная</a>
       <a href="index.html#catalog">Каталог</a>
       <a href="jobs.html">Работа</a>
       <a href="chat.html">Чат</a>
       <a href="about.html">О нас</a>
+      <a href="giveaways.html">🎁 Розыгрыши</a>
       <a href="index.html#reviews">Отзывы</a>
       <a href="index.html#faq">Вопросы</a>
     </nav>
@@ -38,7 +38,6 @@
   <p class="speed-note" style="margin:0 0 20px;">Управление магазином 3D МОДЕЛИ.</p>
 
   <div id="admin-tabs" class="admin-tabs">
-    <button class="admin-tab" data-tab="giveaways" onclick="showAdminTab('giveaways', this)">🎁 Розыгрыши</button>
     <button class="admin-tab active" data-tab="dashboard" onclick="showAdminTab('dashboard', this)">📊 Дашборд</button>
     <button class="admin-tab" data-tab="orders" onclick="showAdminTab('orders', this)">📋 Заказы <span id="admin-orders-badge" class="nav-badge" style="display:none;">!</span></button>
     <button class="admin-tab" data-tab="workers" onclick="showAdminTab('workers', this)">👥 Работники</button>
@@ -50,6 +49,7 @@
     <button class="admin-tab" data-tab="content" onclick="showAdminTab('content', this)">📝 Контент</button>
     <button class="admin-tab" data-tab="log" onclick="showAdminTab('log', this)">📜 Лог</button>
     <button class="admin-tab" data-tab="users" onclick="showAdminTab('users', this)">👤 Пользователи</button>
+    <button class="admin-tab" data-tab="giveaways" onclick="showAdminTab('giveaways', this)">🎁 Розыгрыши</button>
   </div>
 
   <!-- 1. Дашборд -->
@@ -80,8 +80,8 @@
   </div>
 
   <!-- 4. Чаты -->
-   <button class="btn" style="margin-bottom:10px;" onclick="promptPin()">📌 Закрепить сообщение в чате</button>
   <div id="admin-tab-chats" class="admin-panel" style="display:none;">
+    <button class="btn" style="margin-bottom:10px;" onclick="promptPin()">📌 Закрепить сообщение в чате</button>
     <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;" class="dash-grid">
       <div style="background:var(--chip-bg);padding:20px;border-radius:14px;">
         <h3>Выбери работника</h3>
@@ -114,7 +114,7 @@
 
   <!-- 6. Абьюз -->
   <div id="admin-tab-abuse" class="admin-panel" style="display:none;">
-        <div id="admin-abuse-msg-wrap" style="display:none; margin-top:18px;">
+    <div id="admin-abuse-msg-wrap" style="display:none; margin-top:18px;">
       <label class="f-label">Сообщение для всех (показывается на сайте под баннером)</label>
       <textarea id="admin-abuse-msg" rows="2" placeholder="Например: Скидка в честь открытия!"></textarea>
       <button class="btn" style="margin-top:10px;" onclick="sendAbuseMessage()">Отправить сообщение</button>
@@ -124,16 +124,10 @@
     <div id="admin-abuse-status" style="background:var(--chip-bg);padding:20px;border-radius:14px;margin:16px 0;">
       <p>Загрузка...</p>
     </div>
-<button class="btn" id="admin-abuse-toggle" onclick="toggleAbuseMode()">Включить на 4 часа</button>
-    <div id="admin-abuse-msg-wrap" style="display:none; margin-top:18px;">
-
-  <label class="f-label">Сообщение для всех (показывается на сайте под баннером)</label>
-  <textarea id="admin-abuse-msg" rows="2" placeholder="Например: Скидка в честь открытия!"></textarea>
-  <button class="btn" style="margin-top:10px;" onclick="sendAbuseMessage()">Отправить сообщение</button>
-</div>
+    <button class="btn" id="admin-abuse-toggle" onclick="toggleAbuseMode()">Включить на 4 часа</button>
   </div>
 
-  <!-- 7. Цены (ИСПРАВЛЕННОЕ ОПИСАНИЕ) -->
+  <!-- 7. Цены -->
   <div id="admin-tab-prices" class="admin-panel" style="display:none;">
     <h3>Цены и скорости</h3>
     <div class="speed-note" style="line-height:1.8;margin-top:12px;">
@@ -174,62 +168,49 @@
     <h3>Лог действий</h3>
     <div id="admin-log-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
   </div>
+
   <!-- 11. Пользователи -->
   <div id="admin-tab-users" class="admin-panel" style="display:none;">
-    <!-- 12. Розыгрыши -->
-<div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
-  <h3>🎁 Розыгрыши</h3>
-  <p class="speed-note">Создавай розыгрыши и выбирай победителя.</p>
-
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-    <input type="text" id="gv-title" placeholder="Название" style="min-width:200px;margin:0;">
-    <input type="text" id="gv-prize" placeholder="Приз" style="min-width:180px;margin:0;">
-    <input type="text" id="gv-desc" placeholder="Описание" style="min-width:200px;margin:0;">
-    <input type="text" id="gv-img" placeholder="URL картинки" style="min-width:200px;margin:0;">
-    <input type="datetime-local" id="gv-ends" style="margin:0;">
-    <button class="btn" onclick="createGiveaway()">Создать</button>
-  </div>
-
-  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
-</div>
-    <!-- 12. Розыгрыши -->
-<div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
-  <h3>🎁 Розыгрыши</h3>
-  <p class="speed-note">Создавай розыгрыши, следи за участниками и выбирай победителя.</p>
-
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-    <input type="text" id="gv-title" placeholder="Название (например: Новогодний розыгрыш)" style="min-width:220px;margin:0;">
-    <input type="text" id="gv-prize" placeholder="Приз (например: Драконье яйцо)" style="min-width:200px;margin:0;">
-    <input type="text" id="gv-desc" placeholder="Описание (необязательно)" style="min-width:240px;margin:0;">
-    <input type="text" id="gv-img" placeholder="URL картинки (необязательно)" style="min-width:240px;margin:0;">
-    <input type="datetime-local" id="gv-ends" style="margin:0;">
-    <button class="btn" onclick="createGiveaway()">Создать розыгрыш</button>
-  </div>
-
-  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
-</div>
     <h3>Пользователи</h3>
     <div id="admin-users-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
   </div>
+
+  <!-- 12. Розыгрыши -->
   <div id="admin-tab-giveaways" class="admin-panel" style="display:none;">
-  <h3>Розыгрыши</h3>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;">
-    <input type="text" id="gv-title" placeholder="Название" style="min-width:180px;margin:0;">
-    <input type="text" id="gv-prize" placeholder="Приз" style="min-width:180px;margin:0;">
-    <input type="text" id="gv-desc" placeholder="Описание" style="min-width:220px;margin:0;">
-    <input type="text" id="gv-img" placeholder="URL картинки (необяз.)" style="min-width:220px;margin:0;">
-    <input type="datetime-local" id="gv-ends" style="margin:0;">
-    <button class="btn" onclick="createGiveaway()">Создать</button>
+    <h3>🎁 Розыгрыши</h3>
+    <p class="speed-note">Создавай розыгрыши и выбирай победителя.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+      <input type="text" id="gv-title" placeholder="Название" style="min-width:200px;margin:0;">
+      <input type="text" id="gv-prize" placeholder="Приз" style="min-width:180px;margin:0;">
+      <input type="text" id="gv-desc" placeholder="Описание" style="min-width:200px;margin:0;">
+      <input type="text" id="gv-img" placeholder="URL картинки" style="min-width:200px;margin:0;">
+      <input type="datetime-local" id="gv-ends" style="margin:0;">
+      <button class="btn" onclick="createGiveaway()">Создать</button>
+    </div>
+    <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
   </div>
-  <div id="admin-giveaways-list"><p style="color:var(--text-sec);">Загрузка...</p></div>
-</div>
 </div>
 
 <footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js?v=5"></script>
-<script src="giveaways.js?v=1"></script>
+<script>
+(function(){
+  const orig = window.showAdminTab;
+  window.showAdminTab = function(tab, btn) {
+    const gw = document.getElementById('admin-tab-giveaways');
+    if (gw) gw.style.display = (tab === 'giveaways') ? 'block' : 'none';
+    if (tab === 'giveaways') {
+      document.querySelectorAll('#admin-tabs .admin-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (typeof renderAdminGiveaways === 'function') renderAdminGiveaways();
+      return;
+    }
+    if (orig) orig(tab, btn);
+  };
+})();
+</script>
 <script src="giveaways.js?v=1"></script>
 </body>
 </html>
