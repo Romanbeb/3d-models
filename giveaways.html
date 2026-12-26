@@ -1,1 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Розыгрыши — 3D МОДЕЛИ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .gw-hero{max-width:1100px;margin:30px auto;padding:50px 24px;text-align:center;background:var(--hero-bg);border-radius:20px;border:1px solid var(--border);position:relative;overflow:hidden;}
+  .gw-hero::before{content:"🎁";position:absolute;font-size:14rem;opacity:.06;right:-30px;top:-40px;}
+  .gw-wallet{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:var(--card-bg);border:2px solid var(--accent);border-radius:20px;padding:16px 28px;box-shadow:0 4px 18px var(--shadow);}
+  .gw-wallet-num{font-size:2.4rem;font-weight:bold;color:var(--accent-dark);line-height:1;}
+  .gw-section{max-width:1100px;margin:50px auto;padding:0 20px;}
+  .gw-tasks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+  .gw-task{background:var(--card-bg);border:2px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s;}
+  .gw-task:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .gw-task.done{border-color:#4caf50;background:rgba(76,175,80,.05);}
+  .gw-task button{background:var(--accent);color:#1a1a2e;font-weight:bold;border:none;border-radius:10px;padding:11px;cursor:pointer;transition:.2s;}
+  .gw-task button:disabled{background:var(--chip-bg);color:var(--text-sec);cursor:not-allowed;}
+  .gw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+  .gw-card{background:var(--card-bg);border-radius:18px;overflow:hidden;box-shadow:0 3px 14px var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;transition:.25s;}
+  .gw-card:hover{transform:translateY(-4px);}
+  .gw-card-img{height:200px;background:var(--photo-bg);display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden;}
+  .gw-card-img img{width:100%;height:100%;object-fit:cover;}
+  .gw-card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .gw-card-cta{background:var(--accent);color:#1a1a2e;font-weight:bold;border:none;border-radius:10px;padding:12px;cursor:pointer;font-size:1rem;margin-top:auto;}
+  .gw-card-participating{text-align:center;padding:12px;font-weight:bold;color:#4caf50;background:rgba(76,175,80,.1);border-radius:10px;margin-top:auto;}
+  .gw-card-winner{text-align:center;padding:12px;font-weight:bold;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#1a1a2e;border-radius:10px;margin-top:auto;}
+  .gw-sentinel{text-align:center;padding:30px 0;color:var(--text-sec);min-height:40px;}
+  .gw-spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:gw-spin .8s linear infinite;}
+  @keyframes gw-spin{to{transform:rotate(360deg);}}
+  .gw-empty{grid-column:1/-1;text-align:center;color:var(--text-sec);padding:40px 20px;}
+  @media(max-width:600px){.gw-hero h1{font-size:1.6rem;}.gw-wallet{padding:12px 20px;}.gw-wallet-num{font-size:1.8rem;}.gw-tasks-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
 
+<div id="scroll-progress"></div>
+
+<header>
+  <div class="menu">
+    <span class="logo">🖨 3D МОДЕЛИ</span>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="index.html#catalog">Каталог</a>
+      <a href="jobs.html">Работа</a>
+      <a href="chat.html">Чат</a>
+      <a href="about.html">О нас</a>
+      <a href="giveaways.html" class="active">🎁 Розыгрыши</a>
+      <a href="index.html#reviews">Отзывы</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <a class="cart-link" href="index.html">🛒 Корзина<span class="cart-count" id="cart-count" style="display:none;">0</span></a>
+    <span class="auth-box">
+      <span id="auth-user-label" class="auth-user" style="display:none;"></span>
+      <button class="auth-btn theme" id="theme-toggle" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+      <button class="auth-btn theme" id="anim-toggle" onclick="toggleAnim()" title="Переливание фона">✨</button>
+      <button class="auth-btn" id="auth-btn" onclick="openAuth()">Войти</button>
+      <button class="auth-btn out" id="auth-out" style="display:none;" onclick="logout()">Выйти</button>
+    </span>
+    <a class="phone-link" href="tel:+79615965566">📞 +7 961 596 55 66</a>
+  </div>
+</header>
+
+<div class="ticker"><span>🎁 РОЗЫГРЫШИ 3D МОДЕЛЕЙ · 🎟 БИЛЕТЫ ЗА ЗАДАНИЯ · 🎲 УЧАСТВУЙ И ВЫИГРЫВАЙ · ⏰ ЗАДАНИЯ ОБНОВЛЯЮТСЯ КАЖДЫЙ ДЕНЬ · </span></div>
+
+<section class="gw-hero animate-on-scroll">
+  <h1>🎁 Розыгрыши</h1>
+  <p style="color:var(--hero-sub);font-size:1.1rem;line-height:1.6;max-width:680px;margin:0 auto;">Выполняй задания, копи билеты и участвуй в розыгрышах призов. Чем больше билетов — тем больше шансов!</p>
+  <div class="gw-wallet">
+    <span style="font-size:2.4rem;">🎟</span>
+    <div>
+      <div class="gw-wallet-num" id="my-tickets">0</div>
+      <div style="font-size:.9rem;color:var(--text-sec);">твои билеты</div>
+    </div>
+  </div>
+  <div id="tickets-auth-hint" style="display:none;margin-top:16px;color:var(--text-sec);font-size:.95rem;">
+    <a href="#" onclick="openAuth();return false;" style="color:var(--accent-dark);font-weight:bold;">Войди</a>, чтобы копить билеты и участвовать.
+  </div>
+</section>
+
+<section class="gw-section animate-on-scroll">
+  <h2 style="text-align:center;margin-bottom:8px;">📋 Задания дня</h2>
+  <p style="text-align:center;color:var(--text-sec);margin-bottom:24px;">Каждый день — 4 новых задания. Обновляются в 00:00.</p>
+  <div id="tasks-progress" style="text-align:center;margin-bottom:20px;font-weight:bold;color:var(--accent-dark);"></div>
+  <div class="gw-tasks-grid" id="tasks-grid"></div>
+</section>
+
+<section class="gw-section animate-on-scroll">
+  <h2 style="text-align:center;margin-bottom:8px;">🔥 Активные розыгрыши</h2>
+  <p style="text-align:center;color:var(--text-sec);margin-bottom:24px;">Успей поучаствовать — пока идёт время!</p>
+  <div class="gw-grid" id="giveaways-active"></div>
+  <div class="gw-sentinel" id="active-sentinel"></div>
+</section>
+
+<section class="gw-section animate-on-scroll">
+  <h2 style="text-align:center;margin-bottom:8px;">🏆 Завершённые</h2>
+  <p style="text-align:center;color:var(--text-sec);margin-bottom:24px;">Победители уже определены.</p>
+  <div class="gw-grid" id="giveaways-finished"></div>
+  <div class="gw-sentinel" id="finished-sentinel"></div>
+</section>
+
+<footer>🖨 3D МОДЕЛИ — печатаем модели, которые хочется держать в руках.<br>Школа №65 · <a href="tel:+79615965566">+7 961 596 55 66</a></footer>
+
+<a class="call-fab" href="tel:+79615965566">📞</a>
+<button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js?v=5"></script>
+<script src="fix.js"></script>
+<script src="giveaways.js?v=1"></script>
+</body>
+</html>
