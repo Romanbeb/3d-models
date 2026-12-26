@@ -413,15 +413,16 @@
   // =====================================================================
   //  АДМИНКА РОЗЫГРЫШЕЙ (авто-вставка вкладки)
   // =====================================================================
-  window.renderAdminGiveaways = async function () {
-    const list = document.getElementById("admin-giveaways-list");
-    if (!list) return;
+window.renderAdminGiveaways = async function () {
+  const list = document.getElementById("admin-giveaways-list");
+  if (!list) return;
 
-    list.innerHTML = '<p style="color:var(--text-sec);">Загрузка...</p>';
+  list.innerHTML = '<p style="color:var(--text-sec);">Загрузка...</p>';
+
+  try {
     const res = await sb.from("giveaways").select("*").order("created_at", { ascending: false });
-
     if (res.error) {
-      list.innerHTML = '<p style="color:#ef5350;">Ошибка: ' + esc(res.error.message) + '</p>';
+      list.innerHTML = '<p style="color:#ef5350;">Ошибка загрузки: ' + esc(res.error.message) + '</p>';
       return;
     }
     if (!res.data || !res.data.length) {
@@ -429,26 +430,31 @@
       return;
     }
 
-    const results = await Promise.all(res.data.map(async function (g) {
-      const ent = await sb.from("giveaway_entries").select("id").eq("giveaway_id", g.id);
-      return { g: g, count: ent.data ? ent.data.length : 0 };
-    }));
+    let html = "";
+    for (const g of res.data) {
+      let count = 0;
+      try {
+        const ent = await sb.from("giveaway_entries").select("id").eq("giveaway_id", g.id);
+        count = ent.data ? ent.data.length : 0;
+      } catch (e) {}
 
-    list.innerHTML = results.map(function (item) {
-      const g = item.g, count = item.count;
       const isActive = g.status === "active" && new Date(g.ends_at).getTime() > Date.now();
       const ends = new Date(g.ends_at).toLocaleString("ru-RU");
       const winner = g.winner_nick ? ' · 🏆 ' + esc(g.winner_nick) : "";
 
-      return '<div style="background:var(--chip-bg);padding:14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">' +
+      html += '<div style="background:var(--chip-bg);padding:14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">' +
         '<div><b>' + esc(g.title) + '</b> · 🎁 ' + esc(g.prize) + '<br>' +
         '<small style="color:var(--text-sec);">' + (isActive ? '🔥 Активен' : '🏁 Завершён') + ' · до ' + ends + ' · 👥 ' + count + winner + '</small></div>' +
         '<div style="display:flex;gap:6px;">' +
           (isActive ? '<button class="btn" style="padding:6px 12px;font-size:.8rem;background:#4caf50;color:#fff;" onclick="window.pickWinner(\'' + g.id + '\')">Выбрать победителя</button>' : '') +
           '<button class="btn" style="padding:6px 12px;font-size:.8rem;background:#ef5350;" onclick="window.deleteGiveaway(\'' + g.id + '\')">✕</button>' +
         '</div></div>';
-    }).join("");
-  };
+    }
+    list.innerHTML = html;
+  } catch (e) {
+    list.innerHTML = '<p style="color:#ef5350;">Ошибка: ' + esc(e.message || e) + '</p>';
+  }
+};
 
   window.createGiveaway = async function () {
     const titleEl = document.getElementById("gv-title");
