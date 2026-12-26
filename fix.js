@@ -206,3 +206,11 @@
     }
   }
 })();
+// Быстрый показ секций + запуск UI до ожидания сети
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    document.querySelectorAll(".animate-on-scroll").forEach(function (el) {
+      el.classList.add("visible");
+    });
+  }, 800);
+});

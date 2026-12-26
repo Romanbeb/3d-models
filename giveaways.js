@@ -1,3 +1,14 @@
+function trackVisit() {
+  const uid = getCurrentUser() ? getCurrentUser().id : "guest";
+  const key = "gw_visits_" + uid + "_" + today();
+  const arr = JSON.parse(localStorage.getItem(key) || "[]");
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (arr.indexOf(page) === -1) {
+    arr.push(page);
+    localStorage.setItem(key, JSON.stringify(arr));
+  }
+}
+trackVisit();
 // giveaways.js — Розыгрыши + авто-вставка ссылки в меню и вкладки в админку
 (function () {
   if (typeof sb === "undefined") return;
@@ -65,15 +76,21 @@
 
   // ---------- Задания дня ----------
   const TASK_POOL = [
-    { id: "order",   icon: "🛒", title: "Оформи заказ",           desc: "Любая модель из каталога",         reward: 2, type: "auto",   flag: "order",  link: "index.html#catalog", btn: "В каталог" },
-    { id: "review",  icon: "⭐", title: "Оставь отзыв",           desc: "На любую модель",                   reward: 1, type: "auto",   flag: "review", link: "index.html#reviews", btn: "К отзывам" },
-    { id: "chat",    icon: "💬", title: "Напиши в чат",           desc: "Любое сообщение в общем чате",      reward: 1, type: "auto",   flag: "chat",   link: "chat.html",          btn: "В чат" },
-    { id: "faq",     icon: "❓", title: "Прочитай FAQ",           desc: "Ответы на частые вопросы",          reward: 1, type: "manual", link: "index.html#faq",     btn: "Получить билет" },
-    { id: "about",   icon: "👥", title: "Познакомься с командой", desc: "Кто мы и как работаем",             reward: 1, type: "manual", link: "about.html",         btn: "Получить билет" },
-    { id: "max",     icon: "💌", title: "Вступи в MAX",           desc: "Наша группа в мессенджере",         reward: 2, type: "manual", link: "https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk", btn: "Открыть MAX" },
-    { id: "catalog", icon: "🎨", title: "Посмотри каталог",       desc: "Открой любую модель",               reward: 1, type: "manual", link: "index.html#catalog", btn: "Получить билет" },
-    { id: "rules",   icon: "📜", title: "Прочитай правила",       desc: "Условия и политика",                reward: 1, type: "manual", link: "privacy.html",       btn: "Открыть" }
-  ];
+  { id: "chat",    icon: "💬", title: "Напиши в общий чат",        desc: "Любое сообщение в чате",                 reward: 1, type: "auto",   flag: "chat",     link: "chat.html",          btn: "В чат" },
+  { id: "tour",    icon: "🗺️", title: "Посмотри весь сайт",        desc: "Зайди на 3 разные страницы сайта",       reward: 2, type: "auto",   flag: "tour",     link: "index.html#catalog", btn: "В каталог" },
+  { id: "job",     icon: "💼", title: "Устройся на работу",        desc: "Выбери профессию на странице «Работа»",  reward: 2, type: "auto",   flag: "job",      link: "jobs.html",          btn: "На работу" },
+  { id: "order",   icon: "🛒", title: "Оформи заказ",              desc: "Любая модель из каталога",               reward: 2, type: "auto",   flag: "order",    link: "index.html#catalog", btn: "В каталог" },
+  { id: "review",  icon: "⭐", title: "Оставь отзыв",              desc: "На любую модель",                        reward: 1, type: "auto",   flag: "review",   link: "index.html#reviews", btn: "К отзывам" },
+  { id: "gw",      icon: "🎟", title: "Участвуй в розыгрыше",       desc: "Потрать 1 билет на любой розыгрыш",      reward: 1, type: "auto",   flag: "gw",       link: "giveaways.html",     btn: "К розыгрышам" },
+  { id: "fav",     icon: "❤️", title: "Добавь модель в избранное", desc: "Нажми ♥ на любой карточке",              reward: 1, type: "auto",   flag: "fav",      link: "index.html#catalog", btn: "В каталог" },
+  { id: "theme",   icon: "🌙", title: "Смени тему сайта",          desc: "Переключи светлую/тёмную тему",          reward: 1, type: "auto",   flag: "theme",    link: "#",                  btn: "Понятно" },
+  { id: "faq",     icon: "❓", title: "Прочитай FAQ",              desc: "Ответы на частые вопросы",               reward: 1, type: "manual", flag: "",         link: "index.html#faq",     btn: "Получить билет" },
+  { id: "about",   icon: "👥", title: "Познакомься с командой",    desc: "Загляни в раздел «О нас»",               reward: 1, type: "manual", flag: "",         link: "about.html",         btn: "Получить билет" },
+  { id: "rules",   icon: "📜", title: "Прочитай правила",          desc: "Условия и политика сайта",               reward: 1, type: "manual", flag: "",         link: "privacy.html",       btn: "Получить билет" },
+  { id: "catalog", icon: "🎨", title: "Изучи каталог",             desc: "Открой любую модель",                    reward: 1, type: "manual", flag: "",         link: "index.html#catalog", btn: "Получить билет" },
+  { id: "max",     icon: "💌", title: "Вступи в MAX",              desc: "Наша группа в мессенджере",              reward: 2, type: "manual", flag: "",         link: "https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk", btn: "Открыть MAX" },
+  { id: "idea",    icon: "💡", title: "Предложи идею модели",      desc: "Напиши идею в MAX",                      reward: 2, type: "manual", flag: "",         link: "https://max.ru/join/Wza9NxAlynErloEqHFd30Bj4kgLXc-_XqNQD0vYl_Rk", btn: "Предложить" }
+];
 
   function getDailyTasks() {
     const uid = getCurrentUser() ? getCurrentUser().id : "guest";
@@ -128,26 +145,49 @@
     return true;
   }
 
-  async function isAutoDone(task) {
-    if (!getCurrentUser()) return false;
-    const nick = getNick();
-    const start = startOfDayISO();
-    try {
-      if (task.flag === "order") {
-        const r = await sb.from("orders").select("id").eq("userNick", nick).gte("created_at", start).limit(1);
-        return !!(r.data && r.data.length);
-      }
-      if (task.flag === "review") {
-        const r = await sb.from("reviews").select("id").eq("nick", nick).gte("created_at", start).limit(1);
-        return !!(r.data && r.data.length);
-      }
-      if (task.flag === "chat") {
-        const r = await sb.from("chat_messages").select("id").eq("nick", nick).gte("created_at", start).limit(1);
-        return !!(r.data && r.data.length);
-      }
-    } catch (e) { console.error(e); }
-    return false;
+async function isAutoDone(task) {
+  if (!getCurrentUser()) return false;
+  const nick = getNick();
+  const uid = getCurrentUser().id;
+  const start = startOfDayISO();
+  try {
+    if (task.flag === "order") {
+      const r = await sb.from("orders").select("id").eq("userNick", nick).gte("created_at", start).limit(1);
+      return !!(r.data && r.data.length);
+    }
+    if (task.flag === "review") {
+      const r = await sb.from("reviews").select("id").eq("nick", nick).gte("created_at", start).limit(1);
+      return !!(r.data && r.data.length);
+    }
+    if (task.flag === "chat") {
+      const r = await sb.from("chat_messages").select("id").eq("nick", nick).gte("created_at", start).limit(1);
+      return !!(r.data && r.data.length);
+    }
+    if (task.flag === "job") {
+      const r = await sb.from("profiles").select("job").eq("user_id", uid).single();
+      return !!(r.data && r.data.job);
+    }
+    if (task.flag === "gw") {
+      const r = await sb.from("giveaway_entries").select("id").eq("user_nick", nick).gte("created_at", start).limit(1);
+      return !!(r.data && r.data.length);
+    }
+    if (task.flag === "tour") {
+      const key = "gw_visits_" + uid + "_" + today();
+      const arr = JSON.parse(localStorage.getItem(key) || "[]");
+      return arr.length >= 3;
+    }
+    if (task.flag === "fav") {
+      const favs = JSON.parse(localStorage.getItem("my_favorites") || "[]");
+      return favs.length > 0;
+    }
+    if (task.flag === "theme") {
+      return localStorage.getItem("theme") === "dark" || localStorage.getItem("theme") === "light";
+    }
+  } catch (e) {
+    console.error(e);
   }
+  return false;
+}
 
   // ---------- Рендер заданий ----------
   async function renderTasks() {

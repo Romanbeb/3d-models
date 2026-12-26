@@ -2,7 +2,19 @@
 //  script.js — Часть 1/5
 //  Настройки, константы, скорости, цвета, модели, утилиты
 // =====================================================================
-
+// Таймаут для Supabase, чтобы страница не висела 4 минуты
+(function () {
+  const origFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    if (String(url).indexOf("supabase.co") !== -1) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5000);
+      const merged = Object.assign({}, opts || {}, { signal: ctrl.signal });
+      return origFetch.call(this, url, merged).finally(() => clearTimeout(t));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
 // ---------- НАСТРОЙКИ SUPABASE ----------
 const SUPABASE_URL = "https://mgpwkrbmsphlwdbbtvfn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9L7aFTbolo46rOlp4QESag_Poc98FqK";
