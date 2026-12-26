@@ -19,7 +19,6 @@
       <a href="jobs.html">Работа</a>
       <a href="chat.html">Чат</a>
       <a href="about.html">О нас</a>
-      <a href="giveaways.html">🎁 Розыгрыши</a>
       <a href="index.html#reviews">Отзывы</a>
       <a href="index.html#faq">Вопросы</a>
       <a href="index.html#suggest">Идея модели</a>
@@ -155,7 +154,7 @@
 <section id="reviews" class="animate-on-scroll">
   <h2>Отзывы</h2>
   <p class="section-sub">Отзывы общие — их видят все посетители сайта. Публикуются под зарегистрированным ником.</p>
-  <div class="sort-bar">
+  <div lass="sort-bar">
     <button class="sort-btn active" data-star="0" onclick="setStarFilter(0, this)">Все отзывы</button>
     <button class="sort-btn" data-star="5" onclick="setStarFilter(5, this)">5 ★</button>
     <button class="sort-btn" data-star="4" onclick="setStarFilter(4, this)">4 ★</button>
@@ -241,11 +240,12 @@
       <label class="f-label">Телефон</label><input type="tel" id="reg-phone" placeholder="+7 (961) 596-55-66" oninput="formatPhone(this)">
       <label class="f-label">Почта (Email)</label><input type="email" id="reg-email" placeholder="ivan@mail.ru">
       <label class="f-label">День рождения (необязательно)</label>
-      <input type="date" id="reg-birthday">
+<input type="date" id="reg-birthday">
       <label class="f-label">Пароль (минимум 6 символов)</label><input type="password" id="reg-pass" placeholder="Придумай пароль">
       <label class="f-label">Повтори пароль</label><input type="password" id="reg-pass2" placeholder="Ещё раз">
       <div class="err" id="reg-err"></div>
       <div class="modal-actions"><button class="btn" onclick="doRegister()">Создать аккаунт</button><button class="btn btn-secondary" onclick="closeAuth()">Отмена</button></div>
+      
     </div>
   </div>
 </div>
