@@ -3569,3 +3569,6 @@ window.openUserProfile = async function(nick) {
 };
 disableAutocomplete();
 document.addEventListener("DOMContentLoaded", init);
+window.addEventListener('unhandledrejection', function(e) {
+  alert('Ошибка запроса: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+});
