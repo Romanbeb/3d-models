@@ -216,7 +216,7 @@
       reviews: revRes.data ? revRes.data.length : 0,
       chats: chatRes.data ? chatRes.data.length : 0,
       refs: refRes.data ? refRes.data.length : 0,
-      job: !!pRes.data.job
+job: !!(pRes.data.job && String(pRes.data.job).trim() && String(pRes.data.job).trim().toLowerCase() !== "null")
     };
 
     const shouldUnlock = {

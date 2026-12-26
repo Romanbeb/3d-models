@@ -3,12 +3,13 @@
 //  Настройки, константы, скорости, цвета, модели, утилиты
 // =====================================================================
 // Таймаут для Supabase, чтобы страница не висела 4 минуты
+// Таймаут 25с для Supabase, чтобы не рвать медленные запросы
 (function () {
   const origFetch = window.fetch;
   window.fetch = function (url, opts) {
     if (String(url).indexOf("supabase.co") !== -1) {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 5000);
+      const t = setTimeout(() => ctrl.abort(), 25000);
       const merged = Object.assign({}, opts || {}, { signal: ctrl.signal });
       return origFetch.call(this, url, merged).finally(() => clearTimeout(t));
     }
